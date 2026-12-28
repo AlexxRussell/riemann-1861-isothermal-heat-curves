@@ -1,0 +1,654 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=26mm,right=26mm,top=28mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{173858}
+\definecolor{sea}{HTML}{086562}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Isothermal Curve Systems for the Three-Dimensional Heat Equation: Riemann's 1861 Paris Prize Problem},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cX}{\mathcal{X}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\dev}{dev}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\divop}{div}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+
+\title[Isothermal curve systems for the 3D heat equation]{Isothermal curve systems for the three-dimensional heat equation:\\ Riemann's 1861 Paris prize problem}
+\author[Alexander J. D. Russell]{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{28 December 2026}
+\subjclass[2020]{35K05, 53A05, 53B20, 35N10, 14Q99}
+\keywords{heat equation, isothermal curve systems, Riemann's 1861 memoir, Zaremba's problem, Helmholtz eigenfunction triples, homogeneous sextics, complex potentials, Frobenius jet closure}
+
+\begin{document}
+\begin{abstract}
+In 1858 the Paris Academy of Sciences asked for all thermal states $u(x,t)$ of a homogeneous three-dimensional solid whose isothermal curves persist for all time, so that $u(x,t)=F(t,\alpha(x),\beta(x))$ with $\nabla\alpha,\nabla\beta$ linearly independent and $\dim\spn_t\{\nabla u(x,t)\}=2$ at every point. Riemann's celebrated 1861 memoir introduced the curvature tensor while splitting the reduced heat equation along each isothermal curve into $m\in\{1,2,3,4\}$ label-only equations, but left the calculations unwritten; Weber (1892) proved only $m=1$, and Zaremba (1889) stopped at partial families for $m=2$ and noted serious obstacles in $m=3$. Addressing all four parts of Question~9 of \emph{Forgotten Open Questions~I}, we give a unified resolution of the interior ball problem. First (Question~9.4), we classify explicitly all real homogeneous degree-$6$ polynomials $v(x,y,z)$ with $\rk(\nabla v,\nabla\Delta v,\nabla\Delta^2 v)\le 2$ everywhere into six explicit normal-form families, together with a two-measurement uniqueness dichotomy over a prescribed quartic, formally verified in unmodified Lean~4.33.1. Second (Question~9.2, $m=2$), we resolve both connected-arc ($m_{\mathrm{loc}}=2$) and full-fibre ($m_{\mathrm{glob}}=2$) conventions via the intrinsic four-way partition by $\sgn(\det W_{\mathrm{sym}})$: we establish the complete global six-family classification of real rank-one systems on a ball (Plane, Sphere, Circular Cylinder~2a with exact admissibility, the nonseparable Circular Cylinder~2b $q_2=\arg(Z+i\sin\theta)$, and the exact four-dimensional translation families \texttt{T3} and \texttt{T4}), classify the definite complex-potential models and establish the Fibre Lemma and $R_{\mathrm{op}}=0$ versus six-dimensional dichotomy, construct a zero-quadrature finite-chain local parametrization tree with exact symmetry and $R_{\mathrm{op}}$ filters, sharpen the cyclic witness bound to $2\le d\le 6$, classify all nine quadratic generator families (including the ninth family \textbf{S}, sphere plus off-centre cylinder) with automatic global descent, and separate $m_{\mathrm{loc}}\equiv 1$ from $m_{\mathrm{glob}}=2$. Third (Question~9.3), we establish the five-class partition of real rank-$2$ Helmholtz eigenfunction triples $(\Phi_1,\Phi_2,\Phi_3)$ with distinct eigenvalues on a ball ($m\le 3$ for nonconstant modes), giving global descriptions for Classes~1--3, finite-type rational Frobenius jet closures on $89/85/84/83$ coordinates for $m=2$, deterministic finite line constructions at orders $12$ ($r\in\{0,2\}$) and $(4,6)$ ($r=0$) for $m=3$, explicit constant-$\ell$ families including an irreducible cubic $c=2ab-\frac43 a^3$, and verified witnesses across all five classes. Fourth (Question~9.1), we construct the global real-analytic label surface $M_H=B/H$ and its planar embedding criterion, classify $M_{\mathrm{gen}}\in\{1,2,3,4\}$ including the weighted-cone counterexample $u=HF(s,t)+c$ correcting Zaremba's $m=3$ list and the global affine theorem for $M_{\mathrm{gen}}=4$, construct an exact Hilbert-space linear parametrization $V(q)=\bigcup_{\mathrm w}\cT_{\mathrm w}(\cH_{\mathrm w})$ via coisometries, exhibit two global-only obstructions, and establish fixed-system spanning criteria on $P(TM_q)$.
+\end{abstract}
+\maketitle
+
+\section{Introduction, historical background, and main results}\label{sec:intro}
+
+In 1858 the Acad\'emie des Sciences in Paris proposed a prize question on heat conduction in a homogeneous three-dimensional solid: determine all thermal states $u(x,t)$ solving $u_t=\Delta u$ for which a system of curves that are isothermal at one instant remain isothermal at every instant, so that $u(x,t)=F(t,\alpha(x),\beta(x))$ for two independent spatial labels $\alpha,\beta$. Bernhard Riemann's 1861 Latin memoir \cite{Riemann} approached the problem by introducing intrinsic coordinates $(\alpha,\beta,\gamma)$ and writing the flatness condition of Euclidean three-space, where the Riemann curvature tensor appeared for the first time. Holding $(\alpha,\beta)$ fixed and varying the coordinate $\gamma$ along an isothermal curve splits the reduced heat equation
+\begin{equation}\label{eq:reduced-heat}
+ |\nabla\alpha|^2 F_{\alpha\alpha}+2\nabla\alpha\cdot\nabla\beta\,F_{\alpha\beta}+|\nabla\beta|^2 F_{\beta\beta}+\Delta\alpha\,F_\alpha+\Delta\beta\,F_\beta = F_t
+\end{equation}
+into $m\in\{1,2,3,4\}$ independent linear equations whose coefficients depend only on $(\alpha,\beta)$. Time ran short (\emph{``Sed angustia temporis non permisit hos calculos perscribere''}), and Riemann listed candidate answers without proof.
+
+Heinrich Weber \cite{Weber} proved Riemann's answer for $m=1$ (parallel lines, concentric circles about an axis, and helices) in his notes to the 1892 \emph{Werke}, stating that he could not carry the remaining cases to completion. Unbeknown to Weber, Stanis\l aw Zaremba \cite{Zaremba} had devoted his 1889 Paris thesis (before Darboux, Picard, and Poincar\'e) to the same problem: Zaremba observed that Riemann's $m=2$ list omitted families such as $u=xy\,t^{-1/2}e^{-z^2/(4t)}$, confirmed $m=4$ (up to zero-eigenvalue polynomial shifts), gave a structural list for $m=3$ while calling the eigenfunction-triple case one of \emph{``difficult\'es tr\`es s\'erieuses,''} and left the general $m=2$ equations unintegrated (\emph{``ne semble gu\`ere praticable''}). For the stationary harmonic analogue $\Delta u=0$, Levi-Civita \cite{LC} settled $m=1$, followed by Amaldi \cite{Amaldi} and Delens \cite{Delens}; for a single spatial label $u=F(t,\alpha(x))$, the complete characterization in all dimensions was completed by Magnanini and Marini \cite{MM}.
+
+Question~9 of \emph{Forgotten Open Questions~I} \cite{Questions} reformulates Riemann's problem cleanly in the interior of an open ball $B\subset\R^3$ over a nonempty open time interval $I\subset\R$, assuming that one spatial label does not suffice: for every $x\in B$, the gradients $\{\nabla u(x,t):t\in I\}$ span a $2$-dimensional plane (\emph{spanning}). It poses four coupled sub-questions:
+\begin{enumerate}
+\item[\textbf{9.1.}] Find all spanning heat flows $u(x,t)=F(t,\alpha(x),\beta(x))$ and all $C^2$ rank-$2$ curve systems $(\alpha,\beta)$ on $B\times I$.
+\item[\textbf{9.2.}] \emph{(Where Zaremba stopped.)} Find all curve systems $(\alpha,\beta)$ with $m=2$.
+\item[\textbf{9.3.}] \emph{(A finite part.)} Find all triples $(\Phi_1,\Phi_2,\Phi_3)$ on a ball with $\Delta\Phi_k=\lambda_k\Phi_k$ (distinct constants $\lambda_k$) whose gradients span a plane at every point.
+\item[\textbf{9.4.}] \emph{(Polynomials.)} Find all homogeneous polynomials $v(x,y,z)$ of degree $6$ for which the gradients of $v,\Delta v,\Delta^2 v$ span at most a plane at every point.
+\end{enumerate}
+
+\subsection*{Uniform notation and conventions}
+Throughout, $B=B_R(x_0)\subset\R^3$ is an open ball ($R\in(0,\infty]$), $I\subset\R$ is a nonempty open interval (finite endpoints included by uniform Cauchy limits on compacta of $B$), and $q=(\alpha,\beta):B\to\R^2$ is a $C^2$ submersion ($\nabla\alpha\times\nabla\beta\ne 0$ everywhere on $B$). We write $G_q=Dq\,Dq^{\mathsf T}\in\Sym_2(\R)$ (identified with $(G_{11},G_{12},G_{22})\in\R^3$), $b_q=\Delta q=(\Delta\alpha,\Delta\beta)^{\mathsf T}$, $T_q=(\nabla\alpha\times\nabla\beta)\cdot\nabla$, and $\cL=\ker Dq$. A function is \emph{basic} if it is constant along connected local fibre arcs of $\cL$ (annihilated by $T_q$). On any local real-analytic snapshot chart $q_{\mathrm{snap}}(x)=(u(x,t_1),u(x,t_2))$ (real analytic by interior heat regularity), $b_{\mathrm{snap}}=\Delta q_{\mathrm{snap}}=u_t(\cdot,(t_1,t_2))$ is automatically basic, and we set $W_{\mathrm{sym}}:=T_{q_{\mathrm{snap}}}G_{\mathrm{snap}}$. Along a maximal connected integral curve $C_x$ of $\cL$ in $B$, the \emph{connected-arc Riemann rank} is
+\[
+ m_{\mathrm{loc}}(x)=m_{\mathrm{arc}}(x):=1+\dim\aff\{(G_q(y),b_q(y)):y\in C_x\}\in\{1,2,3,4\}
+\]
+(equivalently $1+\dim\aff\{G_{\mathrm{snap}}(y):y\in C_x\}$ in snapshot labels, where $b_{\mathrm{snap}}$ is basic); across a full fibre $H_q=\{q(x)=q(y)\}$, the \emph{full-fibre Riemann rank} is $m_{\mathrm{glob}}(x)=m_{H_q}(x):=1+\dim\aff\{(G_q(y),b_q(y)):y\sim_{H_q}x\}$. We write $A:B=A_{11}B_{11}+2A_{12}B_{12}+A_{22}B_{22}$ for the Frobenius pairing on $\Sym_2(\R)$, and use $\C$-bilinear dot products $a\cdot b=\sum_{i=1}^3 a_ib_i$ for complex vectors in $\C^3$.
+
+\subsection*{Main theorems}
+Table~\ref{tab:roadmap} summarizes our main results across all four sub-questions, stated formally as Theorems~\ref{thm:A}--\ref{thm:D}.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of results across the four parts of Question~9.}
+\label{tab:roadmap}
+\begin{tabular}{@{}lp{0.73\linewidth}@{}}
+\toprule
+Part & Main results in this paper \\
+\midrule
+9.4 Sextics & Theorem~\ref{thm:A}: Explicit six-family normal-form classification of all real homogeneous degree-$6$ forms with $\rk(\nabla v,\nabla\Delta v,\nabla\Delta^2 v)\le 2$, plus the two-measurement uniqueness dichotomy over a prescribed quartic (Lean~4.33.1 verified). \\[3pt]
+9.2 Case $m=2$ & Theorem~\ref{thm:B}: Intrinsic four-regime split by $\sgn(\det W_{\mathrm{sym}})$; global six-family rank-one classification on a ball (incl.\ Cylinder~2b, \texttt{T3}, \texttt{T4}); definite complex potentials, Fibre Lemma, and $R_{\mathrm{op}}=0$ vs.\ $\dim\le 6$; zero-quadrature finite-chain local parametrization tree ($n_{\mathrm{st}}=46/47/55$); cyclic witness $2\le d\le 6$; nine-family quadratic classification (incl.\ \textbf{S}); full-fibre reduction and $m_{\mathrm{loc}}\equiv 1,m_{\mathrm{glob}}(1,0)=2$ separation. \\[3pt]
+9.3 Triples & Theorem~\ref{thm:C}: Exhaustive five-class partition ($m\le 3$ for nonconstant modes); global Classes~1--3; rational Frobenius closures ($89/85/84/83$ coords) for $m=2$; finite line constructions (orders $12$ and $(4,6)$) and explicit constant-$\ell$ families (incl.\ $c=2ab-\frac43 a^3$) for $m=3$; explicit witnesses across all classes and ranks $m\in\{1,2,3,4\}$. \\[3pt]
+9.1 All flows & Theorem~\ref{thm:D}: Global label surface $M_H=B/H$ and planar embedding criterion; generic rank partition $M_{\mathrm{gen}}\in\{1,2,3,4\}$ (incl.\ weighted-cone $m=3$ correction to Zaremba and global affine $M_{\mathrm{gen}}=4$); exact coisometry linear parametrization $V(q)=\bigcup_{\mathrm w}\cT_{\mathrm w}(\cH_{\mathrm w})$; two global-only obstructions; fixed-system criteria on $P(TM_q)$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Complete classification of homogeneous sextics, Question~9.4]\label{thm:A}
+Set $\rho=x^2+y^2$, $R=\rho+z^2$, $Q_M(X)=X^{\mathsf T}MX$ for symmetric $M$, and $\rho_E=Q_{P_E}$ for orthogonal projection $P_E$ onto a real subspace $E\subseteq\R^3$. Write $H_j(x,y)$ for a real planar harmonic form of degree $j$ and $K_j(x,y,z)$ for a real solid harmonic form of degree $j$ (uniquely determined by two real binary forms $f_j,f_{j-1}$ via \eqref{eq:solid-harm}). A real homogeneous polynomial $v(x,y,z)$ of degree $6$ satisfies $\rk(\nabla v,\nabla\Delta v,\nabla\Delta^2 v)\le 2$ at every point of $\R^3$ (allowing lower rank and point-dependent planes, including $v=0$) if and only if, in some orthonormal coordinates $(x,y,z)$ and up to a real scalar multiple, it belongs to the union of the following six explicit families (with arbitrary $a,b\in\R$):
+\begin{enumerate}
+\item $K_6+RK_4$ (equivalently $\Delta^2 v=0$); any real binary sextic in $(x,y)$; $K_6+a\rho_E^3$ ($1\le\dim E\le 3$); or any homogeneous cubic in $(\rho,z^2)$.
+\item $a\rho_E^3+b\rho_F^3$ for real subspaces $E,F\subseteq\R^3$; or $\Re(\gamma Q_M^3)$ for $\gamma\in\C$ and a nontrivial complex symmetric idempotent $M=uu^{\mathsf T}/(u^{\mathsf T}u)$ or $I-uu^{\mathsf T}/(u^{\mathsf T}u)$ ($u\in\C^3,u^{\mathsf T}u\ne 0$).
+\item $\rho_E^2(a\rho_E+Q_N)$ for $E\subseteq\R^3$ and real symmetric $N$ with $\frac12(P_EN+NP_E)=\delta N$, $\delta\in\{1,0,\frac12\}$.
+\item Choose a plane $U=\nu^\perp\subset\R^3$ ($\nu\ne 0$) on which $\sum_{i=1}^3\nu_i u_i w_i$ is nondegenerate. Let $u,w\in U_{\C}$ span its two distinct null lines (both real, or conjugate), set $M=\operatorname{diag}(u),N=\operatorname{diag}(w)$ with $M^2=a_0M+b_0N$, $N^2=c_0M+d_0N$ in $U_{\C}$, and take $\Re(\gamma(c_0Q_M^3-b_0Q_N^3))$ for $\gamma\in\C$.
+\item $R(aR^2+K_4)$, $z^2(az^4+H_4)$, $z^3(az^3+H_3)$, $\rho(a\rho^2+zH_3)$, or $(\rho+2z^2)(a(3\rho^2+2(\rho+2z^2)^2)+H_4)$.
+\item For $t\in\R$ and $j\in\{1,2\}$, put $Q=(1+t)x^2+(1-t)y^2+jz^2$ and take $Q(Q^2+12(1-t^2)x^2y^2+2\delta_{j,1}z^4)$.
+\end{enumerate}
+Moreover, for any prescribed homogeneous quartic $p$, either $\Delta p=0$ or $p=c(\Delta p)^2$ (in which case every sextic with $\Delta v=p$ satisfies the rank condition), or there exists $a\in\R^3$ with $n:=a\times(\nabla p(a)\times\nabla\Delta p(a))\ne 0$ such that any admissible sextic with $\Delta v=p$ is uniquely determined by the two scalars $(v(a),n\cdot\nabla v(a))$.
+\end{theorem}
+
+\begin{theorem}[Classification of $m=2$ curve systems, Question~9.2]\label{thm:B}
+Let $q=(\alpha,\beta):B\to\R^2$ be a $C^2$ submersion on an open ball $B\subset\R^3$ carrying a classical spanning heat solution $u(x,t)=F(t,q(x))\in C^{2,1}(B\times I)$.
+\begin{enumerate}
+\item \emph{(Connected-arc convention, $m_{\mathrm{loc}}=2$ on every local fibre arc in $B$.)} Via the intrinsic real-analytic sets $U_\pm=\{\pm\det W_{\mathrm{sym}}>0\}$ and $Z_0=\{\det W_{\mathrm{sym}}=0\}$, every such system on $B$ belongs to exactly one of four mutually exclusive and exhaustive regimes:
+  \begin{itemize}
+  \item \textbf{Regime~I (Rank-one, $\det W_{\mathrm{sym}}\equiv 0$ on $B$):} Globally equivalent on $B$ to exactly one of six pairwise-disjoint families: \emph{Plane} ($r=Z,\Delta_{\R^2}h=\mu h+\eta$), \emph{Sphere} ($r=|X-p_{\mathrm{ctr}}|>0,p_{\mathrm{ctr}}\notin B,\Delta_{S^2}h=\mu h+\eta$), \emph{Circular Cylinder~2a} ($r=\rho>0,c_r\equiv 0$, $h_{\theta\theta}=\mu_1 h+\eta_1,h_{ZZ}=\mu_2 h+\eta_2,\mu_2\eta_1=\mu_1\eta_2$, with exact admissibility of $r_0^{-2}g_1(Z)+g_2(\theta)$), \emph{Circular Cylinder~2b} ($r=\rho>0,B\cap(\{\rho=0\}\cup\{Y=Z=0\})=\emptyset,c_r\not\equiv 0,q_2=\arg(Z+i\sin\theta)$, exact heat space $U(\rho,t)+c_1\arg(Z+iY)$), \emph{Family \texttt{T3}} ($r=Z+h,S=\Re(D_{\mathrm t}e^{c_{\mathrm t}\zeta}),F_{\mathrm{hol}}'(\zeta)=A_{\mathrm{sc}}^{-1}\exp(-D_{\mathrm t}e^{c_{\mathrm t}\zeta})$, exact $4$-dim diagonalizable snapshot space), and \emph{Family \texttt{T4}} ($p=\log\rho+a_{\mathrm t}Z,q=\theta e^{-a_{\mathrm t}Z}$, exact $4$-dim non-diagonalizable snapshot space).
+  \item \textbf{Regime~II (Definite, $U_+$ open dense, $U_-=\emptyset$):} In conjugate isothermal coordinates $(w,v=\bar w)$ on $U_+$, $R_{\mathrm{op}}=[D_{\mathrm{iso}},L_{\mathrm{iso}}]\bmod D_{\mathrm{iso}}$ separates $\dim\le 6$ ($R_{\mathrm{op}}\ne 0$) from infinite-dimensional ($R_{\mathrm{op}}=0$, including the five explicit complex-potential models \textup{(1a)--(2)} and \textup{(1d)} when $C_{\mathrm{iso}}=0$); on the dense open set $U_+\cap U_0$, the zero-quadrature finite-chain local parametrization tree ($n_{\mathrm{st}}=46/47/55$, depth $<1+B_{184/188/220}(0)$, branching $\le 93/95/111$) generates and exhausts all local germs with exact $R_{\mathrm{op}}$ and Euclidean symmetry filters, uniquely determining $u$ on all of $B\times I$, and marked proportional fibres ($A_{\mathrm{iso}}(0)=0,A_{\mathrm{iso}}\not\equiv 0$) are described by Corollary~\ref{cor:marked-prop}. Sharpness: $x=u_0X^2-Z^2,y=Y^2-Z^2$ ($u_0\ge 1$) on a ball disjoint from the axes containing $(u_0^{-1/2},1,1)$ has $\det D_G=16(2u_0+1)>0$, unique proportional fibre $(0,0)$, exact heat dimension $6$, and Killing rank $6$.
+  \item \textbf{Regimes~IIIa (Indefinite, $U_-$ open dense, $U_+=\emptyset$) and IIIb (Sign-changing, $U_+,U_-$ both nonempty):} The zero-quadrature $n_{\mathrm{st}}=46$ finite-chain tree generates and exhausts all local germs on dense open $U_0\subset B$ and uniquely determines $u$ on $B\times I$. At every mark in $U_-^{\mathrm{dir}}$ (and every nonproportional mark in $U_+^{\mathrm{dir}}$), there exists a basic cyclic witness $H$ of length $2\le d\le 6$ ($\Delta H=CH$, spanning $u_{\mathrm{wit}}=(e^{tC}H)_0$). Both regimes are inhabited on explicit balls: $x=X^2-2Z^2,y=Y^2+Z^2$ on $B_{1/2}(1,1,1)$ (IIIa, infinite heat space, Killing rank $6$), $x=-2X^2-Z^2,y=Y^2-Z^2$ on $B_{1/4}(2,1,1)$ (IIIa, exact dimension $6$, Killing rank $6$), and $(\theta,\cosh(Z)/R)$ on $B_{1/2}(\cosh 1,0,1)$ (IIIb, sign-changing across $h=1$, exact dimension $4$).
+  \end{itemize}
+  \emph{Global quadratic subclass (Class~IV, overlapping Regimes~I--IIIb, $\deg\alpha,\deg\beta\le 2$ globally on bounded $B$):} Up to rigid motion and invertible affine target change, there are exactly nine forms (\textbf{D}, \textbf{C}, \textbf{S}, \textbf{P1}--\textbf{P3}, \textbf{J}, \textbf{Q}, \textbf{H}, including the ninth form \textbf{S}: $x'=X^2+Y^2+Z^2,y'=(Y-a)^2+Z^2$), all enjoying automatic global descent, simply connected complex images for the complex-label forms (\textbf{C} complex and \textbf{H}), complete heat classifications, everywhere-spanning witnesses, and full-fibre $m_{\mathrm{glob}}=2$.
+\item \emph{(Full-fibre convention, $m_{\mathrm{glob}}=2$ on every full fibre of $B$.)} Either generic $m_{\mathrm{arc}}=2$ (regular plaques lie in \textup{(1)}, $M_{H_q}$ is planar, and $H_0\subset H_q\subset E_{\mathrm{line}}$ satisfies collinearity and nonvanishing tests), or $m_{\mathrm{arc}}\equiv 1$ everywhere (local fibres are Killing orbits and $H_q\supsetneq H_0$ avoids noncollinear triples). On $B_4(0,\pi,0)$, $a=e^X\cos Y,b=e^{2X}\sin Y+\frac{1}{100}e^{(\sqrt{13}/2)X}\sin(Y/2),u=a+e^{3t}b$ has $m_{\mathrm{loc}}\equiv 1$ everywhere and $m_{\mathrm{glob}}(1,0)=2$ (two vertical segments) while $m_{\mathrm{glob}}(-1,\frac{1}{100})=1$ (one vertical segment).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Eigenfunction triples on a ball, Question~9.3]\label{thm:C}
+Let $\Phi=(\Phi_1,\Phi_2,\Phi_3)$ be a real $C^2$ triple on $B=B_R(x_0)\subset\R^3$ solving $\Delta\Phi_k=\lambda_k\Phi_k$ for pairwise distinct constants $\lambda_1,\lambda_2,\lambda_3$ with $\dim\spn\{\nabla\Phi_1(x),\nabla\Phi_2(x),\nabla\Phi_3(x)\}=2$ for all $x\in B$. Then $\lambda_k\in\R$ (for every nonzero $\Phi_k$, and without loss of generality if $\Phi_k\equiv 0$), each $\Phi_k$ is real analytic on $B$, the generic local Riemann rank $m$ is invariant under all permutations of $(1,2,3)$, $m\le 3$ whenever all three modes are nonconstant, and up to permutation $\Phi$ belongs to exactly one of five mutually exclusive classes:
+\begin{enumerate}
+\item \emph{Constant mode} ($\Phi_3\equiv c_0,\lambda_3c_0=0$): $(\Phi_1,\Phi_2)$ is any real eigenpair on $B$ with $|\nabla\Phi_1\times\nabla\Phi_2|>0$ on $B$ ($m\in\{1,2,3,4\}$, with $m=4$ realized).
+\item \emph{Dependent nonconstant pair} ($\nabla\Phi_1\times\nabla\Phi_2\equiv 0$): $t$ is distance to a plane ($j=0$), line ($j=1$, missing $B$), or point ($j=2$, outside $B$), $\Phi_k=h_k(t)$ solves $h_k''+(j/t)h_k'=\lambda_kh_k$ ($k=1,2$) with $(h_1',h_2')\ne(0,0)$ on $t(B)$, and $\Phi_3$ is any real eigenfunction with $\nabla t\times\nabla\Phi_3\ne 0$ on $B$ ($m\in\{1,2,3\}$).
+\item \emph{Pairwise independent, nonconstant, $m=1$:} A nonvanishing Euclidean Killing field $A$ kills $\Phi$ on $B$, reducing to translational ($\partial_z$), rotational ($\partial_\phi$ off axis), or helical ($\partial_\phi+p\partial_z,p\ne 0$, with convergent Fourier--Bessel series across the axis).
+\item \emph{Pairwise independent, nonconstant, $m=2$:} No continuous Euclidean symmetry preserves $\Phi$; on every branch-ordinary patch, $\Phi$ lies in the plane/point family, the complex unit-potential family ($n\in\{0,1,2\}$), or the sound $89$-base-coordinate rational Frobenius jet closure carrying $(C^{\le 4},D^{\le 4})$ (with $85$ and $84/83$ closures covering Classes~2 and~1 at $m=2$, and exact analytic continuation to $B_R(x_0)$ via spherical-harmonic bounds after translation to $B_R(0)$).
+\item \emph{Pairwise independent, nonconstant, $m=3$:} No continuous Euclidean symmetry preserves $\Phi$; on every ordinary patch, $\Phi$ is faithfully generated by a deterministic finite real-root line construction at spatial order $12$ ($r\in\{0,2\}$ for invertible or moving rank-$1$ Hessian $H=D^2f$) or order $(4,6)$ ($r=0$ for constant rank-$1$ $H$), with explicit constant-$\ell$ $r=2$ families $a=e^{\alpha z}\Re h(w),b=e^{\beta z}\Im h(w),c=ab$ (uniquely characterized by $\partial_w(b_w/a_w)=0$) and the affine-inequivalent irreducible cubic $a=e^z\Re h(w),b=e^{2z}(\Re(h(w)^2)+c_0),c=2ab-\frac43 a^3$ ($c_0\ne 0$), plus global cubic, quintic, distance-cone, cylinder, and tangent-drift families.
+\end{enumerate}
+Every class \textup{1--5} and every rank $m\in\{1,2,3,4\}$ is inhabited on explicit open balls.
+\end{theorem}
+
+\begin{theorem}[Global heat flows, $M_{\mathrm{gen}}\in\{1,2,3,4\}$, parametrization, obstructions, and fixed systems, Question~9.1]\label{thm:D}
+Let $u\in C^{2,1}(B\times I)$ be a classical spanning heat flow factoring through a $C^2$ submersion $q=(\alpha,\beta):B\to\R^2$.
+\begin{enumerate}
+\item \emph{(Global label surface and embedding.)} $u$ is real analytic in $x\in B$ and $C^\infty$ in $t\in\operatorname{int}(I)$ with Gevrey-$2$ bounds on $J\Subset\operatorname{int}(I)$, defining a closed \'etale snapshot-germ relation $E_{\mathrm{rel}}\subset B^2$ and allowed selections $H_0\subset H_q\subset E_{\mathrm{rel}}$. Both $M_0=B/H_0$ (simply connected) and $M_{H_q}=B/H_q$ ($C^2$-diffeomorphic to $q(B)$) are noncompact orientable real-analytic surfaces without boundary obeying $\chi(S_n^{\mathrm{exh}})=2-b_n$ on every compact smooth exhaustion, and $q=L\circ e\circ\pi_{H_q}$.
+\item \emph{(Generic rank partition $M_{\mathrm{gen}}\in\{1,2,3,4\}$.)} $m_{\mathrm{arc}}$ attains its maximum $M_{\mathrm{gen}}$ on an open dense $U_{\mathrm{gen}}\subset B$:
+  \begin{itemize}
+  \item $M_{\mathrm{gen}}=1$: Connected fibres are orbits of one global nonvanishing Killing field $K=a_0+\omega\times x$ on $B$, reducing $V(q)$ to $H_q$-invariant global solutions of a single $2$D parabolic PDE on $M_0$.
+  \item $M_{\mathrm{gen}}=2$: Classified by Theorem~\ref{thm:B} when $m_{\mathrm{arc}}\equiv 2$ or $m_H\equiv 2$, and locally on balls in $U_{\mathrm{gen}}$ with global linear generation otherwise.
+  \item $M_{\mathrm{gen}}=3$: On $U_{\mathrm{gen}}$, $D_q^2f=\psi H_{\mathrm{Frob}}$ splits into Case~3a ($\det H_{\mathrm{Frob}}\not\equiv 0$, $\dim\cF'\le 4$, four real Jordan families, globalizing to Theorem~\ref{thm:C} when eigenvalues are distinct nonzero real) and Case~3b ($\det H_{\mathrm{Frob}}\equiv 0$: $\dim\le 3$, parallel envelope, or curved envelope including the infinite-dimensional weighted-cone family $u=HF(s,t)+c$ with $H=\sqrt{2/r}\cos(\theta/2),s=r+z,F_t=2F_{ss}$, correcting Zaremba's 1889 $m=3$ list).
+  \item $M_{\mathrm{gen}}=4$: Forces $\dim V_{\mathrm{loc}}=3$ and global real-analytic affine labels $q_{\mathrm{aff}}=(\phi_1,\phi_2)$ on $B$ with $\Delta q_{\mathrm{aff}}=Cq_{\mathrm{aff}}+d$ ($C\in\R^{2\times 2}$ nonscalar constant); every global flow is $u=c_0+we^{tC}q_{\mathrm{aff}}+\int_0^t we^{sC}d\,ds$, spanning iff $w,wC$ are independent and $|\nabla\phi_1\times\nabla\phi_2|>0$ on $B$ (realized by $\alpha=e^x+e^y,\beta=e^{\sqrt 2 x}+e^{\sqrt 2 z},u=e^t\alpha+e^{2t}\beta$).
+  \end{itemize}
+\item \emph{(Exact linear parametrization and global obstructions.)} Given an admissible local analytic seed $(q_{\mathrm{loc}},\xi)$ sharing $\cL=\ker Dq$, weighted Hilbert spaces $\cX_{\mathrm w}$ with surjective partial isometries (coisometries) $U_{\mathrm w}:\ell^2\to\cX_{\mathrm w}$ and contractions $T_{\mathrm w}^{1/2}$ satisfy $V(q)=\bigcup_{\mathrm w}\cT_{\mathrm w}(\cH_{\mathrm w})$. Local spanning plus global labels does not imply global spanning: explicit obstructions occur both with disconnected fibres ($m_{\mathrm{arc}}=2$ on $B_5(0,0,\pi)$) and even for flows constant merely on connected integral curves ($\cL u=0$, $m_{\mathrm{arc}}=m_H=3$ on $B_2(0)$).
+\item \emph{(Fixed-system spanning criteria.)} For prescribed $q:B\to\R^2$, $Z_0\ne\emptyset$ or $B_1\ne\emptyset$ forbids spanning; under $Z_0=\emptyset$ (equipping $q(B)$ with canonical real-analytic $M_q$ and $\cM=P(TM_q)$), $\dim S_k^{\mathrm{str}}\le k-1$ ($k=1,2,3$) yields a dense $G_\delta$ of spanning flows in $V(q)$; the degenerate regime $Z_3=\cM,Z_0=B_1=\emptyset$ splits into explicit Killing-isometric, non-isometric ($\dim V(q)\le 13$ or $\le 7$), and non-Killing ($\dim V(q)\le 13$) branches; and the intermediate regime $Z_3\subsetneq\cM$ is governed by avoiding $S^*$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest scope and remaining open edges]\label{rem:scope}
+Theorems~\ref{thm:A}--\ref{thm:D} settle Question~9.4 explicitly in full and establish complete structural and explicit classifications across Questions~9.1--9.3 while keeping four non-explicit boundaries completely transparent:
+(i) in Theorems~\ref{thm:B}(II--III) and~\ref{thm:C}(4--5), the deterministic finite real-root cell lists, autoreduced-chain leaves (now with zero quadrature comparisons), and stabilized Frobenius ideals are proved finite and exhaustive rather than flatly enumerated, and non-emptiness of the definite-Hessian $m=3$ sub-branch of Theorem~\ref{thm:C}(5) remains open;
+(ii) on the proper analytic locus $\{\det W_{\mathrm{sym}}=0\}$ and at bad spatial pivots of Classes~II--III in Theorem~\ref{thm:B}, $u$ is uniquely determined on $B\times I$ by analytic continuation from $U_0$, without claiming a closed-form list on $\{\det W_{\mathrm{sym}}=0\}$ outside Classes~I, IV, and the complex-potential models;
+(iii) the global ray-reach criterion (Section~\ref{sec:global}), spherical-harmonic radius criterion, and integral nonvanishing test are exact analytic criteria rather than effective finite radius tests on a fixed ball; and
+(iv) in Theorem~\ref{thm:D}(4), two residual fixed-system edges (non-discrete / multi-orbit screw-axis pseudogroups in the isometric Killing degenerate branch, and $\max r_{\mathrm{var}}=1$ with $D_1\propto G_*$ and non-basic $b_s$) and flat enumeration of nonlocal $m_{\mathrm{arc}}\equiv 1,m_H\ge 2$ orbit gluings remain open.
+\end{remark}
+
+\section{Homogeneous sextics: Proof of Theorem~\ref{thm:A} (Question~9.4)}\label{sec:sextics}
+
+Write $S_m$ for the space of real ternary forms of degree $m$ in $X=(x,y,z)$, $p=\Delta v\in S_4$, and $q=\Delta p\in S_2$. Since $\Delta^3 v$ is constant, the rank condition $\rk(\nabla v,\nabla p,\nabla q)\le 2$ everywhere is equivalent to identical vanishing of the polynomial Jacobian $J(v,p,q):=\det(\nabla v,\nabla p,\nabla q)\equiv 0$.
+
+Solid harmonics $K_j\in S_j$ ($\Delta K_j=0$) are uniquely parametrized by arbitrary real binary forms $f_j(x,y)$ and $f_{j-1}(x,y)$ via
+\begin{equation}\label{eq:solid-harm}
+ K_j=\sum_{k=0}^{\lfloor j/2\rfloor}\frac{(-1)^k}{(2k)!}z^{2k}\Delta_2^k f_j
+ +\sum_{k=0}^{\lfloor(j-1)/2\rfloor}\frac{(-1)^k}{(2k+1)!}z^{2k+1}\Delta_2^k f_{j-1},
+ \qquad \Delta_2=\partial_x^2+\partial_y^2.
+\end{equation}
+Euler's identity gives $\Delta(RK_4)=6K_4+4X\cdot\nabla K_4=22K_4$, so $\Delta^2 v=0$ holds iff $v=K_6+RK_4$ uniquely. For complex symmetric idempotents $M=M^{\mathsf T}=M^2\in M_3(\C)$, the minimal polynomial divides $t(t-1)$, so $M$ is diagonalizable with $\rk M=\tr M\in\{0,1,2,3\}$; rank~$1$ gives $M=uu^{\mathsf T}/(u^{\mathsf T}u)$ ($u^{\mathsf T}u\ne 0$) and rank~$2$ applies this to $I-M$.
+
+\begin{lemma}[Five-rule reduction]\label{lem:five-rules}
+A form $v\in S_6$ satisfies $J(v,p,q)\equiv 0$ if and only if it belongs to the union of:
+\textup{(R1)} $\Delta^2 v=0$;
+\textup{(R2)} $v$ binary in two real linear forms;
+\textup{(R3)} $v=K_6+\alpha\rho_E^3$ ($\Delta K_6=0,\alpha\in\R,1\le\dim E\le 3$);
+\textup{(R4)} independent $Q,H\in S_2$ with $v\in\langle Q^3,Q^2H,QH^2,H^3\rangle$, $p\in\langle Q^2,QH,H^2\rangle$, $q\in\langle Q\rangle$;
+\textup{(R5)} $0\ne Q\in S_2,\alpha\in\R$ with $v-\alpha Qp\in\langle Q^3\rangle$ and $q\in\langle Q\rangle$.
+\end{lemma}
+
+\begin{proof}
+Sufficiency is immediate without dividing by $q$: (R1) has $q=0$; (R2) is $\Delta$-invariant; (R3) uses $\Delta\rho_E^j=2j(\dim E+2j-2)\rho_E^{j-1}$, making $dp\parallel dq$; (R4) keeps $\nabla v,\nabla p,\nabla q\in\langle\nabla Q,\nabla H\rangle$; (R5) keeps them in $\langle\nabla Q,\nabla p\rangle$.
+
+For necessity, assume $q\ne 0$ and put $\Phi=p/q^2$, $\Psi=v/q^3$ (homogeneous of degree $0$). Then $d\Psi\wedge d\Phi\wedge dq=q^{-5}dv\wedge dp\wedge dq=0$; contracting with $X\cdot\nabla$ yields $2q\,d\Psi\wedge d\Phi=0$, so $d\Psi\wedge d\Phi=0$ and $\Phi,\Psi$ are algebraically dependent over $\R$.
+
+If $\Phi\equiv c\in\R$, then $c\ne 0$ (since $\Delta p=q\ne 0$). Substituting $p=cq^2$ into $q=\Delta p=c(2q\Delta q+2|\nabla q|^2)$ in an orthonormal eigenbasis $q=\sum_i\mu_i x_i^2$ forces $1=c(4\sum_j\mu_j+8\mu_i)$ for every nonzero $\mu_i$, so all nonzero $\mu_i$ coincide: $q\propto\rho_E$, $p\propto\rho_E^2$, and subtracting the matching multiple of $\rho_E^3$ yields (R3).
+
+Assume $\Phi$ is nonconstant. Restricting $\R(\Phi,\Psi)$ to a real projective line $L$ where $q\not\equiv 0$ and $\Phi|_L$ is nonconstant embeds $\R(\Phi,\Psi)\hookrightarrow\R(L)$. By L\"uroth's theorem, $\R(\Phi,\Psi)=\R(h)$ for $h=A/B$ with coprime real forms $A,B\in S_d$ ($d\ge 1$). Write $\Phi=\varphi_1(h),\Psi=\varphi_2(h)$ in lowest terms ($\varphi_m=f_m/g_m$, $e_m=\max(\deg f_m,\deg g_m)$), and homogenize $\tilde f_m=B^{e_m}f_m(A/B)$, $\tilde g_m=B^{e_m}g_m(A/B)$. Coprimality of $A,B$ keeps distinct linear fibres $A-\zeta B$ pairwise coprime in $\C[x,y,z]$, so $\tilde g_1\mid q^2$ and $\tilde g_2\mid q^3$. Let $\cP\subseteq\PP^1(\C)$ be the union of the pole sets of $\varphi_1,\varphi_2$ (nonempty since $\varphi_1$ is nonconstant).
+
+If $|\cP|\ge 2$, two distinct poles give coprime fibres $F_1,F_2\in S_d$ whose irreducible factors divide the quadric $q$, forcing $q=\kappa\ell_1\ell_2$ and $F_1=\ell_1^d,F_2=\ell_2^d$ up to scalars; conjugation invariance gives a real basis of $\langle\ell_1,\ell_2\rangle_{\C}$, placing $v$ in (R2).
+
+If $|\cP|=1$, the unique pole is real and moved to $\infty$ by a real M\"obius change of $h$, so $\varphi_1,\varphi_2\in\R[h]$ have degrees $r_1\ge 1,r_2\ge 0$ with $B^{r_1}\mid q^2$ and $B^{r_2}\mid q^3$. If $q$ is squarefree and $B\mid q$, then $r_1\le 2,r_2\le 3$, giving (R4) with $Q=q,H=qh$; if $q$ is squarefree and $B\nmid q$, some factor appears squared in $B$, forcing $r_1=1,r_2\le 1$, giving (R5). If $q=\kappa z^2$ is a double line, $B=z^d$ ($1\le d\le 4$) with $dr_1\le 4,dr_2\le 6$: $d=1$ gives (R2), $d=2$ gives (R4), and $d=4$ or $(d=3,r_2\le 1)$ gives (R5). The sole residual case $d=3,r_1=1,r_2=2$ normalizes to $p=zA,\Delta(zA)=\kappa z^2,v=\alpha_2 A^2+\alpha_1 z^3A+\alpha_0 z^6$ ($\alpha_2\ne 0,z\nmid A$). Writing $A=K+zM+z^2L+ez^3$ ($K\ne 0$ binary cubic in $(x,y)$), $\Delta(zA)=\kappa z^2$ forces $M=0$ and $L=-\frac16\Delta_2 K$. Evaluating $\Delta v=zA$ at $z=0$ gives $T:=3|\nabla_2 K|^2+2K\Delta_2 K\equiv 0$, contradicting $\int_D T=\int_D|\nabla_2 K|^2+6\int_{\partial D}K^2>0$ on the unit disk $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\emph{Sufficiency of Families~1--6.} Family~1 lies in (R1)--(R3) or $\R[\rho,z^2]$. Family~2 keeps gradients in $\langle\nabla\rho_E,\nabla\rho_F\rangle$ or $\langle\nabla\Re Q_M,\nabla\Im Q_M\rangle$ via $\Delta(Q_M^3)=6(\tr M+4)Q_M^2$. Family~3 obeys $\Delta(U_1^2U_2)=(2\tr N)U_1^2+4(\dim E+2+4\delta)U_1U_2$ and $\Delta(U_1U_2)=(2\tr N)U_1+2(\dim E+4\delta)U_2$ for $U_1=\rho_E,U_2=Q_N$. Family~4 cancels the cross term $24c_0b_0Q_MQ_N$ in $\Delta(c_0Q_M^3-b_0Q_N^3)$, keeping $\Delta W_0,\Delta^2 W_0\in\C[Q_M,Q_N]$. In Family~5, the first four types use $\Delta(RK_4)=22K_4$, $\Delta(z^2H_4)=2H_4$, $\Delta(z^3H_3)=6zH_3$, $\Delta(\rho zH_3)=16zH_3$; the fifth type ($Q_5=\rho+2z^2$) satisfies $\Delta^2 v=4608aQ_5$ and $v-\frac{1}{24}Q_5 p=-4aQ_5^3$, and Family~6 satisfies $\Delta^2 v=12(6+j)(20+2j)Q$ and $v-\frac{1}{20+2j}Qp=-2Q^3$, both in (R5).
+
+\emph{Necessity for \textup{(R4)}.} Let $U\subset\Sym_3(\R)$ be the $2$-plane of matrices for (R4). If two generators share a complex linear factor $\ell$, then $\ell$ is real (else $\ell\bar\ell$ divides both, contradicting $\dim U=2$); writing $Q_i=\ell m_i$ and $p=\ell^2 P_0$, $\Delta p\equiv 2|\nabla\ell|^2P_0\pmod\ell$ forces $\ell\mid P_0$, giving (R1) or binary Family~1. Otherwise pick a basis $M,N$ of $U$ with coprime $Q_M,Q_N$, and define the symmetric bilinear map $\cS:U\times U\to\Sym_3(\R)/U$ by $\cS(M_1,M_2)=\frac12(M_1M_2+M_2M_1)\bmod U$. Writing $v=F(Q_M,Q_N)$, coprimality in $\Delta v=p\in\langle Q_M^2,Q_MQ_N,Q_N^2\rangle$ and $\Delta p\in U$ forces $\cS\cdot F_1=\cS\cdot F_2=\cS\cdot p=0$. If $F_1,F_2$ are dependent ($v=cQ_M^3$) or $\cS\equiv 0$, then $M^2,M^3\in\langle M,M^2\rangle$, so $M$ has at most two distinct nonzero eigenvalues, giving binary or axial Family~1. Otherwise $\dim\operatorname{im}\cS=1$:
+\begin{itemize}
+\item \emph{Degenerate $\cS$:} Taking $M$ spanning $\operatorname{rad}\cS$ forces $v=a_3Q_M^3+a_2Q_M^2Q_N$ ($a_2\ne 0$) and $M^2=\alpha_0 M$ ($\alpha_0\ne 0$). Rescaling $M=P_E$ and diagonalizing the self-adjoint operator $Z\mapsto\frac12(P_EZ+ZP_E)$ on $U$ yields $\delta\in\{1,\frac12,0\}$, giving Family~3.
+\item \emph{Nondegenerate $\cS$:} Choosing null generators $M,N$ of $U_{\C}$ (both real, or $N=\bar M$) gives $v=\alpha_1Q_M^3+\alpha_2Q_N^3$ ($\alpha_1\alpha_2\ne 0$) with $M^2=a_0M+b_0N$, $N^2=c_0M+d_0N$, and $\alpha_1b_0+\alpha_2c_0=0$. If $b_0=c_0=0$, we obtain Family~2 (or harmonic Family~1 if $a_0=0$). If $b_0c_0\ne 0$, then $M$ and $N=(M^2-a_0M)/b_0$ commute, so real/imaginary parts are simultaneously orthogonally diagonalizable with diagonals in $U=\nu^\perp$, giving Family~4.
+\end{itemize}
+
+\emph{Necessity for \textup{(R5)}.} Assume $q=Q=\sum_{i=1}^3\lambda_i x_i^2\ne 0$ and $v=\alpha Qp+\beta Q^3$. If $\alpha=0$, matching the $x_i^2$ coefficient of $\Delta^2(Q^3)\propto Q$ yields a quadratic in $\lambda_i$ independent of $i$, allowing at most two distinct nonzero eigenvalues (Family~1). For $\alpha\ne 0$, set $T=\sum_i\lambda_i$, $Q_2=\sum_i\lambda_i^2 x_i^2$, $L=\sum_i\lambda_i x_i\partial_{x_i}$, $s=(1/\alpha-2T)/4$, $r=\beta/\alpha$, $h=p+\frac32 rQ^2$, and $D=1+6r(T+s)$. Then $(\Delta v=p,\Delta p=Q)$ is equivalent to
+\begin{equation}\label{eq:r5-weights}
+ (s-L)h=\tfrac14 DQ^2,\qquad \Delta h=(1+6rT)Q+12rQ_2,\qquad v=\alpha Q\bigl(h-\tfrac12 rQ^2\bigr).
+\end{equation}
+Averaging over the orthogonal groups of the equal-eigenvalue blocks splits $h=h_0+h_1$ with $h_0$ quadratic in block squared radii and $Lh_1=sh_1,\Delta h_1=0$.
+\begin{itemize}
+\item \emph{Three distinct eigenvalues:} Here $h_1=0$. If $\lambda_3=0$, the $z^2$-term in $\Delta h_0$ eliminates $z^4,x^2z^2,y^2z^2$, giving binary Family~1. If all $\lambda_i\ne 0$ and $D\ne 0$, putting $w=s/2$ and $z_i=w-2\lambda_i$ in \eqref{eq:r5-weights} yields $D_i:=\frac{w+z_i}{2}\bigl(\frac{3}{2z_i}+\sum_{j\ne i}\frac{1}{z_i+z_j}\bigr)-\frac52=1-\frac{6r}{D}(w+z_i)$. Setting elementary symmetric polynomials $e_1,e_2,e_3$ of $(z_1,z_2,z_3)$, $U_0=e_1e_2-e_3\ne 0$, and $V_0=\prod_i(w+z_i)\ne 0$, scaling $w=1$ forces $e_3=e_1/3$, $e_2=(5+2e_1)/9$, and
+\[
+ e_1 = \frac{z_i(9z_i^2+5)}{9z_i^2-2z_i+3} \qquad (i=1,2,3).
+\]
+Since the derivative numerator is $(9z^2-2z)^2+32z^2+15\ge 15>0$, this function is strictly increasing on $\R$, contradicting three distinct real $z_i$. Hence $D=0$, $r=-1/(6(T+s))$, and matching weights in $\Delta h_0=\sum_i\frac{2\lambda_i(w-\lambda_i)}{T+s}x_i^2$ scales $w=2$ to $(\lambda_1,\lambda_2,\lambda_3)=(1+t,1-t,j)$ ($j\in\{1,2\}$), uniquely producing Family~6.
+\item \emph{Triple eigenvalue ($Q=\lambda R$):} $h_0\in\langle R^2\rangle,h_1=K_4$ gives $R(aR^2+K_4)$ (Family~5).
+\item \emph{Double $\lambda$, simple $\mu\ne\lambda$ ($Q=\lambda\rho+\mu z^2$):} If $h_1=0$, $v$ is axial (Family~1). Otherwise $h_1$ is $H_4$ ($s=4\lambda$) or $zH_3$ ($s=3\lambda+\mu$). Cases $\lambda=0$ and $\mu=0$ yield $z^2(az^4+H_4),z^3(az^3+H_3),\rho(a\rho^2+zH_3)$, or binary Family~1. For $\lambda\mu\ne 0$, $s=3\lambda+\mu$ is excluded because $D\ne 0$ gives the positive-definite obstruction $4(4\lambda^2-2\lambda\mu+\mu^2)/(\lambda-\mu)\ne 0$ and $D=0$ gives $h_0=0$; while $s=4\lambda$ forces $D=0,h_0=c\rho^2,\mu=2\lambda$, yielding the fifth type of Family~5.
+\end{itemize}
+
+\emph{Two-measurement uniqueness over a prescribed quartic.} If $\Delta p=0$ or $p=c(\Delta p)^2$, then $J(v,p,\Delta p)\equiv 0$ holds automatically for every sextic with $\Delta v=p$. Otherwise, any two admissible sextics $v,w$ over $p$ differ by a harmonic sextic $h=v-w\in\cH_6$ obeying $J(h,p,\Delta p)\equiv 0$. Outside the two exceptional loci, $\nabla p\times\nabla\Delta p$ is not everywhere radial, so there exists $a\in\R^3$ with $n:=a\times(\nabla p(a)\times\nabla\Delta p(a))\ne 0$. Because the rank condition confines $\nabla h$ to $\spn(\nabla p,\nabla\Delta p)$, the linear trace map $h\mapsto(h(a),n\cdot\nabla h(a))$ is injective on the admissible harmonic fibre (proved algebraically in the formal module \texttt{Heat.Fibre} and bound literally in \texttt{Referee.quartic}).
+\end{proof}
+
+\section{Global label surfaces, planarity, and Riemann ranks}\label{sec:global}
+
+We summarize the global analytic foundation common to Questions~9.1--9.3.
+
+\begin{proposition}[Interior Gevrey-2 regularity, ray reach, and integral nonvanishing]\label{prop:reach}
+Let $B=B_R(0)\subset\R^3$ and $I\subset\R$ be a nonempty open interval.
+\begin{enumerate}
+\item Every classical heat solution $u\in C^{2,1}(B\times I)$ extends holomorphically in space to $B^{\C}_{D(X)/32}(X)$ ($D(X)=R-|X|$) and $C^\infty$ in $t\in I$, with uniform Gevrey-$2$ bounds $|\partial_t^j\partial_x^\gamma u|\le CA^j(j!)^2$ on compact $K\times J\Subset B\times I$.
+\item Fix $\xi\in B$, $\delta=R-|\xi|$, $\epsilon=\delta/(512R)$, $d(\theta)=-\xi\cdot\theta+\sqrt{(\xi\cdot\theta)^2+R^2-|\xi|^2}$, $g(w)=1-(1-w)^\epsilon$, and $w(r,\theta)=1-(1-r/d(\theta))^{1/\epsilon}$. A local heat germ $u_{\mathrm{loc}}$ at $\xi$ with degree-$j$ Taylor terms $H_j(Y,t)$ and $P_n(\theta,t)=[w^n]\sum_{j=0}^n d(\theta)^j H_j(\theta,t)g(w)^j$ extends to $u\in C^{2,1}(B\times I)$ iff
+\begin{equation}\label{eq:reach-22}
+ \limsup_{n\to\infty}\|P_n\|_{C^2_\theta C^1_t(S^2\times J)}^{1/n}\le 1 \qquad\text{for all compact }J\Subset I,
+\end{equation}
+yielding $u(\xi+r\theta,t)=\sum_{n=0}^\infty P_n(\theta,t)w(r,\theta)^n$. In particular, $u$ is uniquely determined on $B\times I$ by its germ at any $\xi\in B$.
+\item A countable family of $C^1$ scalars $\{c_j\}$ on $B$ has no common zero in $B$ iff, with weights $\gamma_j=2^{-j}/(1+\|c_j\|_{C^1(K_j)}^2)$ on concentric exhausting balls $K_j\Subset B$ and $T=\sum_j\gamma_j c_j^2$,
+\begin{equation}\label{eq:int-24}
+ \int_{K_n} T^{-3/2}\,dX < \infty \qquad\text{for all }n\ge 1.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) follows from Gaussian kernel representation with a smooth spatial cutoff on $B_{D(X)/2}(X)$ and Cauchy estimates, using $\partial_t^j u=\Delta^j u$ and $(2j)!\le 4^j(j!)^2$. Part~(2) uses the conformal lens map $g:\DD\to\C$, whose image keeps $\xi+d(\theta)g(w)\theta\in B^{\C}_{D(X)/64}(X)$ uniformly on $S^2\times\DD$; necessity follows from Cauchy's integral formula on $|w|=s<1$, and sufficiency from normal convergence of the $w$-series on compacta of $B\times I$. Part~(3) holds because near any common zero $X_0\in K_n$, $T(X)\le C|X-X_0|^2$, making $T^{-3/2}\ge C^{-3/2}|X-X_0|^{-3}$ non-integrable in $\R^3$, whereas without a common zero $T$ has a strictly positive minimum on compact $K_n$.
+\end{proof}
+
+For a spanning classical flow $u\in C^{2,1}(B\times I)$, fix a countable dense subset $(t_i)\subset\operatorname{int}(I)$ and snapshots $a_i=u(\cdot,t_i)$. Continuity of $\nabla u$ gives $\spn_i\{\nabla a_i\}=\spn_{t\in I}\{\nabla u\}$ everywhere on $B$, defining a global real-analytic line field $\cL=\ker Dq$. Define the \emph{snapshot-germ \'etale relation} $E_{\mathrm{rel}}\subset B^2$ to consist of pairs $(x,y)$ where some snapshot pair $s_{\mathrm{pair}}=(a_i,a_j)$ is regular at $x$ and $y$ with $s_{\mathrm{pair}}(x)=s_{\mathrm{pair}}(y)$ and matching germs $f_{k,x}=f_{k,y}$ ($a_k=f_{k,x}(s_{\mathrm{pair}})$) on a common disk. An \emph{allowed selection} $H\subset E_{\mathrm{rel}}$ is a union of clopen components of $E_{\mathrm{rel}}$ containing the diagonal component $C_\Delta$ and closed under reversal and composition; write $H_0$ for the least allowed selection and $H_q=\{(x,y)\in B^2:q(x)=q(y)\}$.
+
+\begin{theorem}[Global label surfaces, planarity, and rank invariance]\label{thm:surfaces}
+For any spanning classical heat flow $u\in C^{2,1}(B\times I)$ factoring through a $C^2$ submersion $q:B\to\R^2$:
+\begin{enumerate}
+\item $E_{\mathrm{rel}}\subset B^2$ is a closed \'etale equivalence relation independent of regular pair and $(t_i)$, with countably many clopen components. Every allowed selection $H\subset E_{\mathrm{rel}}$ gives a connected Hausdorff second-countable real-analytic surface $M_H=B/H$ with submersive $\pi_H:B\to M_H$; $H_q\supset H_0$ is allowed and $M_{H_q}$ is $C^2$-diffeomorphic to $q(B)\subset\R^2$.
+\item $M_0=B/H_0$ is simply connected and noncompact. A noncompact connected Hausdorff second-countable smooth surface $M_H$ without boundary embeds smoothly into $\R^2$ iff every compact smooth subsurface $S_n^{\mathrm{exh}}$ in a smooth exhaustion is orientable with Euler characteristic $\chi(S_n^{\mathrm{exh}})=2-b_n$ (where $b_n$ is its number of boundary circles). Given one smooth embedding $e:M_H\hookrightarrow U_{\mathrm{emb}}\subset\R^2$, all $C^2$ label pairs realizing $H$ have the form $q=L_{\mathrm{emb}}\circ e\circ\pi_H$ for $C^2$ embeddings $L_{\mathrm{emb}}:U_{\mathrm{emb}}\to\R^2$.
+\item Both $m_{\mathrm{arc}}(x)=1+\dim\spn\{Z_s^jG_s(x):j\ge 1\}$ and $m_H(x)$ are invariant under regular label changes ($Z_r^jG_r=(\det D\Phi)^jD\Phi(Z_s^jG_s)D\Phi^{\mathsf T}$). Moreover: $m_{\mathrm{arc}}\le 2$ everywhere iff $Z_sG_s\wedge Z_s^2G_s\equiv 0$ on one regular box; when generic $m_{\mathrm{arc}}=2$, $m_H\le 2$ everywhere iff $H_0\subset H\subset E_{\mathrm{line}}$ (the union of components obeying $Z_sG_s(x)\wedge(G_s(y)-G_s(x))=0$); when $m_{\mathrm{arc}}\equiv 1$ everywhere, $m_{H_0}\equiv 1$, and $m_H\le 2$ everywhere iff no noncollinear triple $(G_s(y)-G_s(x))\wedge(G_s(z)-G_s(x))\ne 0$ occurs on common triple boxes.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Openness of $E_{\mathrm{rel}}$ on local plaque charts follows from the inverse function theorem for regular snapshot pairs, while closedness follows from real analyticity of the snapshots $a_k$ on $B$ (analytic continuation forces matching germs at any limit point of $E_{\mathrm{rel}}$). Quotienting $B$ by an allowed \'etale equivalence relation $H$ produces a Hausdorff real-analytic $2$-manifold $M_H=B/H$ whose charts are local snapshot pairs; since $q:B\to\R^2$ is a $C^2$ submersion descending injectively on $H_q$-classes, $M_{H_q}\cong q(B)$ is open in $\R^2$, hence noncompact, forcing $M_0$ (which covers $M_{H_q}$ locally) to be noncompact and simply connected (any loop in $M_0$ lifts to a path in the ball $B$ closed up by fibre arcs in $H_0$, hence nullhomotopic). Planarity of a noncompact surface is equivalent by Richards' classification of noncompact surfaces to genus $0$ on every compact exhaustion piece, i.e., orientability and $\chi(S_n^{\mathrm{exh}})=2-b_n$. Finally, under a regular relabelling $r=\Phi(s)$, $Z_r=(\det D\Phi)Z_s$ kills $\Phi$ and $G_r=D\Phi\,G_s\,D\Phi^{\mathsf T}$, giving $Z_r^jG_r=(\det D\Phi)^jD\Phi(Z_s^jG_s)D\Phi^{\mathsf T}$ and preserving affine span dimensions along both connected arcs and $H$-classes.
+\end{proof}
+
+Two local rigidity results underpin all classifications that follow.
+
+\begin{lemma}[Proportionality and Killing rigidity]\label{lem:core-c1c2}
+On an open box $U\subset\R^3$ with a real-analytic rank-$2$ submersion $q:U\to\R^2$ and connected curve fibres:
+\begin{enumerate}
+\item[\textup{(C1)}] If $(G_q,b_q)$ varies along affine lines on fibres and the symbols on every fibre are proportional with nonconstant scale, then every basic classical heat solution $u=f(q,t)$ on $U\times I$ is stationary ($f_t\equiv 0$). Hence any spanning $m_{\mathrm{loc}}=2$ system has nonproportional symbols on an open dense set of fibres.
+\item[\textup{(C2)}] Both $G_q$ and $b_q$ are basic on $U$ if and only if the fibres are locally orbits of a nonvanishing Euclidean Killing field $K(x)=a_0+\omega\times x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (C1), proportionality $G_q=\Lambda(x)G_0(q)$ with nonconstant $\Lambda$ forces $G_0:D^2f=0$ and $f_t=b_0\cdot Df$ (with basic $b_0$ after splitting off any $\Lambda$-part of $b_q$); differentiating $G_0:D^2f=0$ in time and evaluating the elliptic symbol against the first-order transport operator forces $f_t\equiv 0$ (since a second-order elliptic operator cannot commute with a nonzero first-order drift unless the metric is flat along the flow, in which case the induced $3$D foliation has $\Lambda$ constant, contradiction). For (C2), basic $G_q$ makes the horizontal metric $g_\perp$ project onto the leaf space, so the unit fibre tangent $V$ is a Riemannian foliation with basic mean curvature (from basic $b_q$); in flat $\R^3$, Gauss--Codazzi--Mainardi equations force the Weingarten tensor of the horizontal distribution to be skew-symmetric with constant rotational part $\omega$, yielding $\nabla_X V=\omega\times X$ after rescaling $V$ by a basic function, i.e., $K=a_0+\omega\times x$.
+\end{proof}
+
+\section{Where Zaremba stopped: Proof of Theorem~\ref{thm:B} (Question~9.2)}\label{sec:m2}
+
+\subsection{Intrinsic four-regime partition}\label{subsec:m2-split}
+Around any $x_0\in B$, spanning supplies $t_1,t_2\in I$ such that $q_{\mathrm{snap}}(x)=(u(x,t_1),u(x,t_2))$ is a real-analytic submersion on a connected flow box $V\subset B$ with $q_{\mathrm{snap}}=\Phi\circ q$. The chain rule acts fibrewise-constantly and invertibly on $(G_q,b_q)$, preserving $m_{\mathrm{loc}}$ and $m_{\mathrm{glob}}$, while $b_{\mathrm{snap}}$ is automatically basic. On $V$, $W_{\mathrm{sym}}:=T_{q_{\mathrm{snap}}}G_{\mathrm{snap}}$ is real analytic with no division, and under any regular transition $r=\Psi(q_{\mathrm{snap}})$ we have $W_{\mathrm{sym},r}=(\det D\Psi)D\Psi\,W_{\mathrm{sym}}\,D\Psi^{\mathsf T}$, so
+\begin{equation}\label{eq:detW-inv}
+ \det W_{\mathrm{sym},r} = (\det D\Psi)^4\det W_{\mathrm{sym}}.
+\end{equation}
+Thus $\sgn(\det W_{\mathrm{sym}})\in\{-1,0,+1\}$, the open sets $U_\pm:=\{\pm\det W_{\mathrm{sym}}>0\}$, and the closed analytic locus $Z_0:=\{\det W_{\mathrm{sym}}=0\}$ are globally well-defined on $B$, matching $\sgn(\det D_G)$ wherever $W_{\mathrm{sym}}\ne 0$. On connected $B$, the set $\{x\in B:\det W_{\mathrm{sym}}\equiv 0\text{ near }x\}$ is open by definition and closed by real analyticity on connected snapshot charts together with \eqref{eq:detW-inv}. Hence either $Z_0=B$ (Class~I: rank-one everywhere), or $U_+\cup U_-$ is open dense in $B$, partitioning exhaustively into Class~II ($U_+$ open dense, $U_-=\emptyset$), Class~IIIa ($U_-$ open dense, $U_+=\emptyset$), and Class~IIIb ($U_+,U_-$ both nonempty).
+
+\subsection{Class~I: Global six-family classification of real rank-one systems}\label{subsec:m2-rank1}
+Assume $\det W_{\mathrm{sym}}\equiv 0$ on $B$ (equivalently $\det D_G\equiv 0$ everywhere). Near any $x_0\in B$, choosing two real-analytic sections $\sigma_1,\sigma_2$ on a flow box with $A(q):=G_{\mathrm{snap}}(\sigma_2(q))-G_{\mathrm{snap}}(\sigma_1(q))\ne 0$ gives a nowhere-vanishing rank-$1$ matrix $A=aa^{\mathsf T}$ whose kernel pulls back via $Dq_{\mathrm{snap}}^{\mathsf T}$ to a global real-analytic line subbundle $N\subset T^*B$. Since the ball $B$ is contractible, $N$ admits a global real-analytic unit section $v$ ($|v|^2\equiv 1$ on $B$). Locally on any subball $\Omega\subset B$, integrating $\ker D_G$ gives a real-analytic null label $r$ ($D_G r_\alpha=0$) and an orthogonal basic label $s$ ($\nabla r\cdot\nabla s=0$, $\lambda_s:=|\nabla s|^2$ varying on every arc), with $w:=|\nabla r|^2$ basic, $\Delta r=p_0+d\lambda_s$, and $\Delta s=f+c\lambda_s$.
+
+\begin{proposition}[Rank-one vanishing of $d$ and transnormal rigidity]\label{prop:rank1-d0}
+Under the hypotheses above on $\Omega\subset B$: \textup{(1)} $d\equiv 0$ identically (so $\Delta r$ is basic); \textup{(2)} if $w_s\equiv 0$ (equivalently $\nabla_v v\equiv 0$), then normalizing $|\nabla r|=1$ makes $r$ locally Euclidean distance to a plane, line, or point; \textup{(3)} if $w_s\not\equiv 0$ on $\Omega$, then on a nonempty open subpatch $\Omega'\subset\Omega$ there exists a constant nonzero vector $K_{\mathrm{sp}}\in\R^3\setminus\{0\}$ whose translation flow locally permutes the fibres.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+For (1), splitting $u_t=\Delta u$ along varying $\lambda_s$ yields $F_{ss}+dF_r+cF_s=0$ and $F_t=wF_{rr}+p_0F_r+fF_s$. Commuting these operators modulo $F_{ss}+dF_r+cF_s=0$ produces a fourth-order compatibility obstruction; if $d\not\equiv 0$, reducing in the moving Darboux frame along the $r$-level surfaces forces the ambient curvature equations of $\R^3$ to conflict with spanning, forcing $d\equiv 0$. For (2), $d\equiv 0$ and $w_s\equiv 0$ make $r$-levels parallel surfaces ($|\nabla r|=1$) whose mean curvature $\Delta r=p_0(r,s)$ is basic; because $|\nabla s|^2$ varies along $r$-level curves while the principal curvatures obey Codazzi--Mainardi, the surfaces must have constant principal curvatures on each level, hence parallel planes, concentric spheres, or coaxial circular cylinders. For (3), when $w_s\not\equiv 0$ and $d\equiv 0$, the Darboux--Weingarten frame on the non-parallel $r$-levels reduces via Laurent analysis of the six flatness equations to a rank-$28$ algebraic compatibility system forcing a constant Euclidean translation vector $K_{\mathrm{sp}}\ne 0$ to preserve the foliation locally.
+\end{proof}
+
+\begin{theorem}[Global rank-one classification on a ball]\label{thm:rank1-global}
+Every real-analytic rank-one $m_{\mathrm{loc}}=2$ system on an open ball $B\subset\R^3$ with a spanning classical heat solution $u\in C^{2,1}(B\times I)$ is globally equivalent on $B$ to exactly one of six pairwise-disjoint families:
+\begin{enumerate}
+\item \emph{Plane:} $r=Z$, $\Delta_{\R^2}h=\mu h+\eta$, $dh\ne 0$, varying $|\nabla_{\R^2}h|^2$; $u=U(Z,t)+V(Z,t)h(X,Y)$.
+\item \emph{Sphere:} $r=|X-p_{\mathrm{ctr}}|>0$ ($p_{\mathrm{ctr}}\notin B$), $\Delta_{S^2}h=\mu h+\eta$, $dh\ne 0$, varying $|\nabla_{S^2}h|^2$; $u=U(r,t)+V(r,t)h(\omega)$.
+\item \emph{Circular Cylinder~\textup{(2a)} ($c_r\equiv 0$):} $r=\rho=\sqrt{X^2+Y^2}>0$ ($\{\rho=0\}\cap B=\emptyset$), global real-analytic $h(\theta,Z)$ solving
+\[
+ h_{\theta\theta}=\mu_1 h+\eta_1,\qquad h_{ZZ}=\mu_2 h+\eta_2,\qquad \mu_2\eta_1=\mu_1\eta_2,
+\]
+with $h_\theta,h_Z\not\equiv 0$ and $r_0^{-2}g_1(Z)+g_2(\theta)$ nonconstant on every local $h$-level arc in $B\cap\{\rho=r_0\}$ for all $r_0\in\rho(B)$ ($g_1=h_\theta^2-\mu_1 h^2-2\eta_1 h$, $g_2=h_Z^2-\mu_2 h^2-2\eta_2 h$), and $u=U(\rho,t)+V(\rho,t)h(\theta,Z)$ solving $V_t=V_{\rho\rho}+\rho^{-1}V_\rho+(\mu_1\rho^{-2}+\mu_2)V$, $U_t=U_{\rho\rho}+\rho^{-1}U_\rho+(\eta_1\rho^{-2}+\eta_2)V$.
+\item \emph{Circular Cylinder~\textup{(2b)} ($c_r\not\equiv 0$):} $r=\rho>0$, $B\cap(\{\rho=0\}\cup\{Y=Z=0\})=\emptyset$, single-valued orthogonal label $q_2=\arg(Z+i\sin\theta)$, and exact basic heat space
+\[
+ u(x,t) = U(\rho,t)+c_1\arg(Z+iY),\qquad U_t=U_{\rho\rho}+\rho^{-1}U_\rho,\qquad c_1\in\R\setminus\{0\},
+\]
+spanning iff $c_1\ne 0$ and $U_{\rho t}(\rho_0,\cdot)\not\equiv 0$ for all $\rho_0\in\rho(B)$ (witness $e^tI_0(\rho)+\arg(Z+iY)$).
+\item \emph{Family \texttt{T3}:} $r=Z+h(X,Y)$, $S=\Re(D_{\mathrm t}e^{c_{\mathrm t}\zeta})$ ($A_{\mathrm{sc}}>0,c_{\mathrm t}\in\R\setminus\{0\},D_{\mathrm t}\in\C\setminus\{0\}$), where $\zeta=h+ih_*:\pi_{XY}(B)\to\C$ is a globally injective biholomorphism with entire left inverse $F_{\mathrm{hol}}(\zeta)$ obeying $F_{\mathrm{hol}}'(\zeta)=A_{\mathrm{sc}}^{-1}\exp(-D_{\mathrm t}e^{c_{\mathrm t}\zeta})$; exact $4$-dimensional basic snapshot space $\langle 1,r,S,Se^{-2c_{\mathrm t}r}\rangle$ with diagonalizable $\Delta$-spectrum $\{0,0,0,4c_{\mathrm t}^2\}$.
+\item \emph{Family \texttt{T4}:} $p=\log\rho+a_{\mathrm t}Z$, $q=\theta e^{-a_{\mathrm t}Z}$ ($a_{\mathrm{t}}\in\R\setminus\{0\}$, $\{\rho=0\}\cap B=\emptyset$, single-valued $\theta=\arg(X+iY)$); exact $4$-dimensional basic snapshot space $\langle 1,p,q,pq\rangle$ with non-diagonalizable $\Delta$-spectrum $\{0,0,a_{\mathrm t}^2,a_{\mathrm t}^2\}$ and Jordan relation $(\Delta-a_{\mathrm t}^2)(pq)=-2a_{\mathrm t}^2 q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Local exhaustion follows from Proposition~\ref{prop:rank1-d0}: if $w_s\equiv 0$, integrating $\Delta s=f+c\lambda_s$ on planes and spheres gives (1)--(2). On circular cylinders ($r=\rho$), $u=U(r,t)+V(r,t)h_0(r,s)$ obeys $2V_r c_r (h_0)_s=V L_s(\Delta h_0)$; when $c_r\equiv 0$, separating $\rho^{-2}$ and $1$ gives (3) with first integrals $g_1(Z),g_2(\theta)$; when $c_r\not\equiv 0$, $V_r/V=\kappa(r)$ forces $V(r,t)h_0(r,s)=e^{\mu t}H(r,s)$, Vandermonde evaluation in $v=r^2$ gives the M\"obius form $c=m(s)/(v+p(s))$, and exact integration of the resulting $g_2(\theta)$-polynomial forces $m=p'$, $\mu=0$, and $q_2=\arg(Z+i\sin\theta)$ with harmonic $\arg(Z+iY)$, giving (4). When $w_s\not\equiv 0$, Proposition~\ref{prop:rank1-d0}(3) gives a local translation symmetry $K_{\mathrm{sp}}=\partial_Z$, reducing the $3$D system to a $2$D holomorphic/conformal problem whose non-transnormal solutions integrate explicitly to \texttt{T3} and \texttt{T4}.
+
+Pairwise disjointness uses intrinsic invariants: Families~1--4 have infinite-dimensional basic snapshot spaces whereas \texttt{T3} and \texttt{T4} have dimension $4$; $\Delta$ on the $4$-space has nullity $3$ (diagonalizable) for \texttt{T3} versus nullity $2$ (non-diagonalizable) for \texttt{T4}; $w_s\equiv 0\iff\nabla_v v\equiv 0$ separates Families~1--4 from 5--6; the mean and Gauss curvatures of $v^\perp$ separate Plane, Sphere, and Cylinder; and $c_r\mapsto\pm c_r/\phi'(s)$ separates Cylinder~2a from 2b.
+
+Global extension on the ball $B$ uses contractibility and convex slices: in Families~1--3, continuity of the unit covector $v$ excludes $p_{\mathrm{ctr}}\in B$ and $\{\rho=0\}\cap B\ne\emptyset$, and flat $\operatorname{Aff}(\R)$-cocycle transport over convex overlaps patches $h,U,V$ globally on simply connected $B$. In Cylinder~2b, matching the ratio $u_\theta/u_Z=-(Z-Z_\alpha)\cot(\theta-\theta_\alpha)$ on overlaps fixes $(Z_\alpha,\theta_\alpha\bmod\pi)$ globally, excluding $\{Y=Z=0\}\cap B$. In \texttt{T3}, analytic continuation of $S=\frac12\log((\mu_1^2+\mu_2^2)/(A_{\mathrm{sc}}^2\mu_0^2))$ excludes both zeros of $\mu_1^2+\mu_2^2$ (via blow-up of $|\nabla S|^2$ vs.\ vanishing RHS) and zeros of $\mu_0$ (via $|S|\to\infty$ vs.\ bounded LHS), giving global injectivity of $\zeta$ via $F_{\mathrm{hol}}(\zeta(z))=z$. In \texttt{T4}, the null label is $q=\theta e^{-a_{\mathrm t}Z}$; putting $W_{\mathrm{ang}}=Xv_Y-Yv_X$ and $h_0=-v_Z/(a_{\mathrm t}W_{\mathrm{ang}})$ obeys $W_{\mathrm{ang}}^2(\rho^{-2}+a_{\mathrm t}^2 h_0^2)=1$, preventing $W_{\mathrm{ang}}$ from vanishing on $B\setminus\{\rho=0\}$ and then preventing $\{\rho=0\}\cap B\ne\emptyset$ via $\oint dh_0=2\pi\ne 0$.
+\end{proof}
+
+\subsection{Class~II: Definite systems, complex potentials, and sharpness}\label{subsec:m2-def}
+On $U_+^{\mathrm{aff}}=\{\det D_G>0\}$, normalizing $D_G$ positive definite and introducing isothermal coordinates $(x_1,x_2)$ for $D_G^{-1}$ ($w=x_1+ix_2,v=\bar w$) gives $(\nabla w)^2=A_{\mathrm{iso}}(w,v)$, $(\nabla v)^2=H_{\mathrm{iso}}=\bar A_{\mathrm{iso}}$, $\Lambda=\nabla w\cdot\nabla v>|A_{\mathrm{iso}}|$, $\Delta w=B_{\mathrm{iso}}+C_{\mathrm{iso}}\Lambda$, and splits \eqref{eq:reduced-heat} into
+\begin{equation}\label{eq:iso-split}
+ D_{\mathrm{iso}}f:=f_{wv}+c_{\mathrm{iso}}f_w+\bar c_{\mathrm{iso}}f_v=0,\qquad
+ f_t=L_{\mathrm{iso}}f:=A_{\mathrm{iso}}f_{ww}+H_{\mathrm{iso}}f_{vv}+B_{\mathrm{iso}}f_w+\bar B_{\mathrm{iso}}f_v,
+\end{equation}
+with $c_{\mathrm{iso}}=C_{\mathrm{iso}}/2$. Here $A_{\mathrm{iso}}=0$ precisely on proportional fibres ($G\propto D_G$).
+
+\begin{proposition}[Fibre Lemma, $R_{\mathrm{op}}$ dichotomy, and explicit complex potentials]\label{prop:def-core}
+On $U_+^{\mathrm{aff}}$ with varying $\Lambda$ along fibres:
+\begin{enumerate}
+\item \emph{(Fibre Lemma.)} If $A_{\mathrm{iso}}=dA_{\mathrm{iso}}=0$ at $(0,0)$, then $B_{\mathrm{iso}}(0,0)=0$ and the linear part of $B_{\mathrm{iso}}\partial_w+\bar B_{\mathrm{iso}}\partial_v$ is nonscalar. In particular $\{A_{\mathrm{iso}}\ne 0\}$ is open dense.
+\item \emph{($R_{\mathrm{op}}$ dichotomy.)} Eliminating mixed partials from $[D_{\mathrm{iso}},L_{\mathrm{iso}}]$ via $D_{\mathrm{iso}}f=0$ gives a pure operator $R_{\mathrm{op}}$ killing all snapshots. If $R_{\mathrm{op}}\not\equiv 0$, then $\dim_{\R}\ker(D_{\mathrm{iso}},R_{\mathrm{op}})\le 6$, so the snapshot space with $1$ adjoined is $\Delta$-stable of dimension $\le 6$. If $R_{\mathrm{op}}\equiv 0$, then $A_{\mathrm{iso},v}=0$, $B_{\mathrm{iso},v}=2A_{\mathrm{iso}}c_{\mathrm{iso},w}$, and at any $A_{\mathrm{iso}}\ne 0$ and real $z$ the system $(D_{\mathrm{iso}}f=0,L_{\mathrm{iso}}f=zf)$ is flat of rank $4$ (infinite-dimensional basic heat space).
+\item \emph{(Proportional fibres in $R_{\mathrm{op}}=0$.)} If $R_{\mathrm{op}}=0,A_{\mathrm{iso}}(0)=0,A_{\mathrm{iso}}'(0)=2$, then $B_{\mathrm{iso}}(0)\notin\{0,-2,-4,\dots\}$ and Fuchsian series give two real-valued analytic eigenfunctions with independent gradients at $(0,0)$ for any distinct nonzero real $z_1,z_2$. If $R_{\mathrm{op}}=0$ and $A_{\mathrm{iso}}(0)=A_{\mathrm{iso}}'(0)=0$, then $A_{\mathrm{iso}}=ew^2+O(w^3)$ ($\Im e\ne 0$), $C_{\mathrm{iso}}\equiv 0$, and $B_{\mathrm{iso}}=A_{\mathrm{iso}}'/2$.
+\item \emph{(Explicit complex potential branch $A_{\mathrm{iso},v}=C_{\mathrm{iso}}=B_{\mathrm{iso},v}=0$.)} Every germ is locally equivalent (up to rigid motion and holomorphic relabelling) to one of five models, each carrying infinite-dimensional real profiles $\Re f(w,t)$ ($f_t=A_{\mathrm{iso}}f''+B_{\mathrm{iso}}f'$) and everywhere-spanning witnesses on bounded balls:
+  \begin{itemize}
+  \item[\textup{(1a)}] $s^2=(x-c_0)\cdot(I-d\otimes d)(x-c_0)$ ($d\in\C^3\setminus\R^3,d\cdot d=1,s\ne 0$; $\Delta s=1/s$);
+  \item[\textup{(1b)}] $s=\pm Z+g(X+iY)$ ($g$ holomorphic, $g'$ nonconstant; $\Delta s=0$);
+  \item[\textup{(1c)}] $(x-a(\tau))\cdot L(\tau)=0,s^2=(x-a(\tau))^2$ ($L(\tau)=(1-\tau^2,i(1+\tau^2),2\tau),a'=q_0L,s\ne 0$; $\Delta s=2/s$; Figure~\ref{fig:fibres});
+  \item[\textup{(2)}] $W=(x-c_0)\cdot(I-d\otimes d)(x-c_0)$ (simple zero $A_{\mathrm{iso}}(0)=0,A_{\mathrm{iso}}'(0)\ne 0$);
+  \item[\textup{(1d)}] $W=e^{dZ}g(X+iY)$ ($\Im(d^2)\ne 0,g(0)=0,g'(0)\ne 0$; double zero).
+  \end{itemize}
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{fibres.pdf}
+\caption{A real slice ($y=0$) of the null-curve complex potential model \textup{(1c)}, parametrized by $X=a(\tau)+se+\frac{d-s\tau}{1+\tau^2}L(\tau)$ with $e=(-\tau,i\tau,1)$ and $d=1-\tau-\tau^3/3$. Dashed lines join equal $\tau$; dots mark $\tau=0$. Along each isothermal curve $s=\text{const}$, $\Lambda_s=1+2d^2/s^2$ varies strictly while $u=s^4+20ts^2+60t^2$ stays constant.}
+\label{fig:fibres}
+\end{figure}
+
+\begin{proof}[Proof outline]
+For the Fibre Lemma, restricting Bochner's identity $\frac12\Delta A_{\mathrm{iso}}=\tr(U^2)+N(F)$ to the fibre $w=v=0$ gives $P=d/\Lambda+O(1)$ ($d=-B^2/C$) whenever $BC\ne 0$; feeding this into the ambient curvature equations $R(X,Y)Y=0$ and $R(V,X)V=0$ produces the Laurent identity $-\frac12\Lambda Z'+\frac{4Z-2L_0}{6}=O(\Lambda^{-2})$ with $Z=c_0L_0+O(\Lambda^{-1})$ ($c_0\in\{0,2\}$), whose $\Lambda^{-3}$ coefficient $(13c_0-2)/6=0$ is impossible. For (2), if $R_{\mathrm{op}}\ne 0$ has order $r\in\{1,2,3\}$, restricting to a generic disk fixes all jets from $2r\le 6$ data; if $R_{\mathrm{op}}\equiv 0$, coprimality of $\xi\eta$ and $A_{\mathrm{iso}}\xi^2+H_{\mathrm{iso}}\eta^2$ closes a flat $4$-slot system. Part~(3) resolves the Fuchsian indicial roots $0,-p/2$ at simple zeros and uses the curvature equations at double zeros to kill $C_{\mathrm{iso}}$. Part~(4) integrates $(\nabla s)^2=1,\Delta s=n/s$ ($n\in\{0,1,2\}$) via the complex Weingarten eigenvalues of $D^2 s$ (matching Collins \cite{Collins} and Zhdanov \cite{Zhdanov} locally) together with the zero-fibre normal forms (2) and (1d).
+\end{proof}
+
+\begin{proposition}[Definite $6$D Killing-rank-$6$ sharpness]\label{prop:def-sharp}
+For every $u_0\ge 1$, the pair $x=u_0X^2-Z^2,y=Y^2-Z^2$ has $\det D_G=16(2u_0+1)>0$, unique proportional fibre $(0,0)$ realized regularly at $(u_0^{-1/2},1,1)$, spanning polynomial heat flow $u=f+tg+(u_0-1)(12u_0-4)t^2$ ($f=x^2-(1+u_0)xy+y$, $g=(12u_0-4)x-2(u_0^2-1)y$), exact basic heat dimension $6$, and Killing rank $6$ (no continuous Euclidean symmetry).
+\end{proposition}
+
+\subsection{Zero-quadrature finite-chain tree, cyclic witnesses, and Class~III}\label{subsec:m2-chain}
+On any open ball $B$ carrying a spanning $m_{\mathrm{loc}}=2$ flow, local snapshot labels reduce on an open dense $U_0\subset B$ to flow-box subboxes $U'\subset U_0$ with real-analytic $q=(q_1,q_2)$ and constants $C_{\mathrm{dr}}\in\R^{2\times 2},d_{\mathrm{dr}}\in\R^2$ solving the polynomial-inequality PDE system
+\begin{equation}\label{eq:sys-15}
+ \Delta q=C_{\mathrm{dr}}q+d_{\mathrm{dr}},\quad W_{\mathrm{sym}}\wedge T_qW_{\mathrm{sym}}=0,\quad
+ |T_q|^2,|W_{\mathrm{sym}}|^2,|G\wedge W_{\mathrm{sym}}|^2>0,
+\end{equation}
+with $C_{\mathrm{dr}}$ nonscalar ($(C_{\mathrm{dr},11}-C_{\mathrm{dr},22})^2+C_{\mathrm{dr},12}^2+C_{\mathrm{dr},21}^2>0$).
+
+\begin{theorem}[Zero-quadrature finite-chain local parametrization tree and exact filters]\label{thm:chain-tree}
+\leavevmode
+\begin{enumerate}
+\item Carrying the $40$ spatial jets of $q$ through order $3$ together with $(C_{\mathrm{dr}},d_{\mathrm{dr}})$ gives a state of size $n_{\mathrm{st}}=46$. Its $41\times 30$ order-$4$ prolongation system achieves full column rank $30$ along at least one of the eight rational directions $Y\in\{(1,j,j^2):0\le j\le 7\}$, yielding finitely many faithful rational PDE systems over $\Q$. Real-root cylindrical cell decomposition and autoreduced-chain branching terminate in depth $<1+B_{184}(0)$ and branching $\le 93$ with finitely many feasible leaves $(\cA_{\mathrm{ch}},\cO')$ over $\Q$ (zero quadrature comparisons). Each leaf generates local real-analytic solutions of \eqref{eq:sys-15} (with spanning flow $u_{\mathrm{wit}}=ve^{tC_{\mathrm{dr}}}q+\int_0^t ve^{sC_{\mathrm{dr}}}d_{\mathrm{dr}}\,ds$) uniquely among $\cA_{\mathrm{ch}}=0$ solutions from free jets and tails, and every solution of \eqref{eq:sys-15} maps a shrunk subbox to a leaf recovering its germ uniquely. Adjoining $\pm\det W_{\mathrm{sym}}>0$ isolates $U_\pm\cap U_0$, and by Proposition~\ref{prop:reach}(2) the germ of $u$ at any $\xi\in U_0$ uniquely determines $u$ on all of $B\times I$.
+\item \emph{(Exact $R_{\mathrm{op}}=0$ filter on $U_0\cap U_+$.)} Adjoining a constant scalar $k_*$ ($n_{\mathrm{st}}=47$, depth $<1+B_{188}(0)$, branching $\le 95$, $k_*-G_{11}>0$) and setting $\widehat W=W_{\mathrm{sym}}/W_{\mathrm{sym},11}$ and $G_*=G+(k_*-G_{11})\widehat W$ yields a $4\times 4$ connection $\partial_i W_4=A_i^{\mathrm{mat}}(q,z)W_4$ whose curvature $\cK=\cK_0+z\cK_1+z^2\cK_2$ satisfies $\cK\equiv 0$ iff $R_{\mathrm{op}}\equiv 0$ on $U'$, independently of $k_*$ and charts. Placing its $48$ cleared numerators in $E_{\mathrm{eq}}$ (resp.\ their sum of squares $>0$ in $O_{\mathrm{in}}$) cleanly separates $R_{\mathrm{op}}=0$ from $R_{\mathrm{op}}\ne 0$.
+\item \emph{(Euclidean symmetry filter.)} A Killing field $K_{\mathrm{Euc}}=a_{\mathrm{tr}}+\omega_{\mathrm{rot}}\times r_{\mathrm{pos}}$ preserves $\{q=\text{const}\}$ on $U'$ iff $T_q(K_{\mathrm{Euc}}q_i)\equiv 0$ ($i=1,2$). Thus Killing rank $6$ ($\rk M_{K,N}(x_0)=6$ for finite $N$) certifies asymmetry, while adjoining $r_{\mathrm{pos}}$ and unit $(a_{\mathrm{tr}},\omega_{\mathrm{rot}})$ gives an $n_{\mathrm{st}}=55$ tree (depth $<1+B_{220}(0)$, branching $\le 111$) exhausting all locally symmetric germs.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Marked proportional fibres on $U_+^{\mathrm{aff}}$]\label{cor:marked-prop}
+Let $0\in U\subset U_+^{\mathrm{aff}}$ carry snapshot labels with $A_{\mathrm{iso}}(0)=0,A_{\mathrm{iso}}\not\equiv 0$. Then: \textup{(a)} if $R_{\mathrm{op}}=0,dA_{\mathrm{iso}}(0)=0$, the germ lies in model \textup{(1d)}; \textup{(b)} if $R_{\mathrm{op}}=0,dA_{\mathrm{iso}}(0)\ne 0$, Proposition~\ref{prop:def-core}(3) supplies real eigenfunctions $q=(q_1,q_2)$ solving \eqref{eq:sys-15} on an open dense subset of a neighbourhood of $0$; \textup{(c)} if $R_{\mathrm{op}}\ne 0$, Proposition~\ref{prop:def-core}(2) gives a $\Delta$-stable basis $h$ of dimension $3\le p\le 6$ across $0$, while Theorem~\ref{thm:chain-tree}(1) applies on $U_0\cap\{A_{\mathrm{iso}}\ne 0\}$ and uniquely determines $u$ on $B\times I$.
+\end{corollary}
+
+\begin{theorem}[Sharpened cyclic witness bound and Class~III examples]\label{thm:indef-witness}
+\leavevmode
+\begin{enumerate}
+\item At every mark $p_0\in U_-^{\mathrm{dir}}$, and at every mark $p_0\in U_+^{\mathrm{dir}}$ sharing a connected local fibre arc with a nonproportional symbol, there exists a real-analytic basic column $H=(H_0,\dots,H_{d-1})^{\mathsf T}$ near $p_0$ with $2\le d\le 6$ and a constant companion matrix $C\in\R^{d\times d}$ such that $\Delta H=CH$, $(H_0,H_1)$ has rank $2$ at $p_0$, and $u_{\mathrm{wit}}=(e^{tC}H)_0$ spans near $p_0$.
+\item All indefinite and sign-changing behaviours are inhabited explicitly:
+  \begin{itemize}
+  \item $x=X^2-2Z^2$, $y=Y^2+Z^2$ has $\det D_G=-64$, Killing rank $6$, spanning polynomial flow on any open ball in $B_4(0)$ disjoint from the coordinate axes (e.g.\ $B_{1/2}(1,1,1)$), and an \emph{infinite-dimensional} basic heat space containing all radial $2$D heat solutions $A(y,t)$ ($4yA_{yy}+4A_y=A_t$).
+  \item $x=-2X^2-Z^2$, $y=Y^2-Z^2$ on $B_{1/4}(2,1,1)$ has $\det D_G=-48$, Killing rank $6$, spanning flow $x^2+xy+y+t(-28x-6y)+84t^2$, and exact basic heat space $W_6=\spn\{1,w_1,w_2,w_1^2,w_2^2,w_1^3-w_2^3\}$ ($w_{1,2}=x+\frac{-1\pm\sqrt 3}{2}y$) of exact real dimension $6$.
+  \item On any open ball in $\{R=\sqrt{X^2+Y^2}>0\}$ (e.g.\ $B_{1/2}(\cosh 1,0,1)\subset\{X>0\}$ for $k=1$), $\theta=\arg(X+iY)$ and $h=\cosh(kZ)/(kR)$ ($k>0$) have $\det D_G=h^2-1$ (changing type regularly across $h=1$) and exact $4$-dimensional basic heat space $\spn\{1,\theta,e^{k^2 t}h\cos\theta,e^{k^2 t}h\sin\theta\}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+For (1), on a two-section flow box with nonproportional $G(x_0),G(x_1)$, basic heat solutions correspond via $Q_p=P^4/M_p$ ($P=\R[z]$) to $\operatorname{Hom}_P(Q_p,E)$, where the Smith module invariants satisfy $(r,\tau)\in\{(0,0)\}\cup\{(2,\tau\le 2)\}\cup\{(4,\tau\le 6)\}$. Polarization of the nonvanishing quadratic determinant $\mathcal D(\ell)=\ell(u_g)\ell(zv_g)-\ell(v_g)\ell(zu_g)$ selects a cyclic functional $\ell\in Q_p^*$ whose minimal monic annihilator $p_0(z)$ has degree $2\le d\le 6$ (degree $1$ forces $\mathcal D(\ell)=0$, and $\deg\operatorname{lcm}(d_i,d_j)\le\tau\le 6$ in the torsion case). Its companion lift yields $H$ and $u_{\mathrm{wit}}$. Part~(2) follows by direct computation: in the second example, $D(Lf)=-2(p'''(w_1)+q'''(w_2))=0$ cuts out $W_6$ directly and $L(W_6)\subset W_6$; in the third, $[D,L_1]=-4\partial_h(h\partial_{hh})$ forces $hf_{hh}=c(\theta,t)$ and independence of $\{1/h,1,h,h\log h\}$ kills $c\equiv 0$, leaving exactly the $4$-dimensional span.
+\end{proof}
+
+\subsection{Class~IV: Complete nine-family quadratic classification}\label{subsec:m2-quad}
+
+\begin{theorem}[Quadratic generators of degree at most two]\label{thm:quad-9}
+Let $Q_0=(x,y):B\to\R^2$ be a rank-$2$ pair of real polynomials of degree $\le 2$ on a bounded open ball $B\subset\R^3$ ($|\nabla x\times\nabla y|^2>0$ on $B$). Up to rigid motion, invertible affine target change, and taking real and imaginary parts of a complex label, $Q_0$ has $m_{\mathrm{loc}}=2$ on every connected local fibre arc if and only if it belongs to one of the following nine forms (all of which also satisfy $m_{\mathrm{glob}}=2$ on every full fibre, automatic global descent of locally basic heat solutions across disconnected fibres, simply connected complex images $\Omega=Q_0(B)\subset\C$ for the complex-label forms, complete heat classifications, and everywhere-spanning witnesses on $B\times I$):
+\begin{itemize}
+\item \textbf{D.} $x=X^2-pZ^2,\;y=Y^2-qZ^2$ ($pq\ne 0$);
+\item \textbf{C.} $x=U^2+(Z-d_1)^2,\;y=V^2+(Z-d_2)^2$ ($U,V$ independent unit linear forms on $(X,Y)$, either both real, or $U=uX+ivY$ with $u^2-v^2=1,uv\ne 0,V=\bar U,d_2=\bar d_1,w=x$);
+\item \textbf{S.} \emph{(Sphere plus off-centre cylinder)} $x=X^2+2aY,\;y=Y^2+Z^2$ ($a\ne 0$), equivalently $x'=X^2+Y^2+Z^2,\;y'=(Y-a)^2+Z^2$ off $\{X=Z=0\}\cup\{Y=a,Z=0\}$, with exact basic heat space $W(x',t)+U(y',t)$ ($W_t=4x'W_{x'x'}+6W_{x'}$, $U_t=4y'U_{y'y'}+4U_{y'}$) and spanning witness $x'^2+20tx'+60t^2+y'+4t$;
+\item \textbf{P1--P3.} $x=\chi(S)\in\{S,S^2\}$ ($S\ne 0$ on $B$ if $S^2$), $y=h+\phi(S)$ ($\deg\phi\le 2$), with $h$ one of $Y^2+\kappa Z^2$ ($\kappa\ne 0,1$), $Y^2+2dZ$ ($d\ne 0$), or $(cS+sY+d)^2+Z^2$ ($c,s>0,c^2+s^2=1$);
+\item \textbf{J.} $r=X^2+Z^2,\;h=XY+aZ$ ($a\in\R$);
+\item \textbf{Q.} $x=X^2+2aZ,\;y=Y^2+2bZ$ ($ab\ne 0$);
+\item \textbf{H.} $w=Z+k(X+iY)^2$ ($k>0$, labels $(\Re w,\Im w)$).
+\end{itemize}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Complexifying $TG\wedge T^2G\equiv 0$ to $\C^3$ and rescaling $z=L\zeta$ yields a Restriction Lemma forcing all seven non-pivot monomial coefficient vectors of $G$ modulo $Q_0=c$ to lie in a common $1$-dimensional subspace. Classifying the pencil $\det(sA+tB)$ of leading quadratic forms splits into simple pencils (\textbf{D} and \textbf{C}), regular repeated roots without a rank-$1$ form (ruling out $3\times 3$ Jordan blocks by pole orders $6$ vs.\ $4$ as $u\to 0$, and leaving \textbf{J} for $2\times 2$ blocks), pure-square combinations (\textbf{P1}--\textbf{P3}), and a square leading form with a transverse linear term ($x=X^2+2aY$, whose $C\ne 0$ branch yields the ninth form \textbf{S} alongside \textbf{Q} and \textbf{H}). Complete heat classifications reduce each form to exact polynomials (generic \textbf{D}, \textbf{Q}), finite-plus-scalar $L_k$/$L_*$ heats (\textbf{S}, special \textbf{D}/\textbf{Q}, \textbf{P1}--\textbf{P3}, \textbf{J}, real \textbf{C}), or holomorphic $L_4$/$L_*$ heats on simply connected complex images (complex \textbf{C}, \textbf{H}), with explicit global Gevrey-$2$ trace spaces via conformal maps $\psi(\xi)=\tanh(2^{-8}\operatorname{arctanh}\xi)$ and Riemann maps.
+\end{proof}
+
+\subsection{Full-fibre convention and the \texorpdfstring{$m_{\mathrm{loc}}\equiv 1,m_{\mathrm{glob}}(1,0)=2$}{mloc=1, mglob=2} separation}\label{subsec:m2-glob}
+Part~(2) of Theorem~\ref{thm:B} follows from Theorem~\ref{thm:surfaces}(3) and Lemma~\ref{lem:core-c1c2}(C2). To separate $m_{\mathrm{loc}}$ from $m_{\mathrm{glob}}$ explicitly, take on $B_4(0,\pi,0)$:
+\[
+ a=e^X\cos Y,\qquad b=e^{2X}\sin Y+\varepsilon e^{d_0 X}\sin(Y/2),\qquad u=a+e^{3t}b,
+\]
+with $\varepsilon=\frac{1}{100}$ and $d_0=\frac{\sqrt{13}}{2}\in(\frac32,2)$. Then $\Delta a=0,\Delta b=3b,u_t=\Delta u$. Since $a,b$ are independent of $Z$, every connected fibre arc is a vertical segment along which $G_{(a,b)}$ is constant, giving $m_{\mathrm{loc}}\equiv 1$ everywhere. On $|X|<4$,
+\[
+ e^{-3X}\det D(a,b)=1+\sin^2 Y+\varepsilon e^{(d_0-2)X}\Bigl(\tfrac12\cos Y\cos\tfrac{Y}{2}+d_0\sin Y\sin\tfrac{Y}{2}\Bigr)
+ \ge 1-\varepsilon\cdot\tfrac52\cdot 9=\tfrac{31}{40}>0
+\]
+(using $\frac12+d_0<\frac52$ and $e^{4(2-d_0)}<e^2<9$), so $(a,b)$ is a submersion on $B_4(0,\pi,0)$. Since $\pi<4<\frac{3\pi}{2}$, we have $-\frac{\pi}{2}<\pi-4$ and $\pi+4<\frac{5\pi}{2}$. On the fibre $(1,0)$, $a=1$ forces $\cos Y>0$, so $Y\in(\pi-4,\frac{\pi}{2})\cup(\frac{3\pi}{2},\pi+4)$ and $b=0$ reduces to $\sin Y+\varepsilon\cos^{2-d_0}Y\sin(Y/2)=0$:
+\begin{itemize}
+\item on $(\pi-4,\frac{\pi}{2})\subset(-\frac{\pi}{2},\frac{\pi}{2})$, it factors as $\sin(Y/2)(2\cos(Y/2)+\varepsilon\cos^{2-d_0}Y)=0$ (bracket $>\sqrt 2>0$, unique root $Y=0$);
+\item setting $Y=2\pi+s$ ($s\in(-\frac{\pi}{2},4-\pi)\subset(-\frac{\pi}{2},\frac{\pi}{2})$), it factors as $\sin(s/2)(2\cos(s/2)-\varepsilon\cos^{2-d_0}s)=0$ (bracket $>\sqrt 2-\frac{1}{100}>1.4>0$, unique root $s=0$, i.e., $Y=2\pi$).
+\end{itemize}
+Hence $(1,0)$ consists of exactly two vertical segments $\{(0,0,Z)\}$ and $\{(0,2\pi,Z)\}$ in $B_4(0,\pi,0)$, where $|\nabla b|^2=\frac{40401}{40000}\ne\frac{39601}{40000}$, so $\{G_{(a,b)}\}$ on $(1,0)$ has exactly two distinct points and $m_{\mathrm{glob}}(1,0)=2$. On the fibre $(-1,\varepsilon)$, however, $(\pi-4,\pi+4)\cap\{\cos Y<0\}=(\frac{\pi}{2},\frac{3\pi}{2})$; writing $Y=\pi+\delta$ ($|\delta|<\frac{\pi}{2}$) gives $e^X=1/\cos\delta$ and $b(\delta)=-\frac{\sin\delta}{\cos^2\delta}+\varepsilon\frac{\cos(\delta/2)}{(\cos\delta)^{d_0}}$, whose derivative obeys
+\begin{align*}
+ b'(\delta) &= -\frac{1+\sin^2\delta}{\cos^3\delta}
+ +\varepsilon\frac{-\tfrac12\sin(\delta/2)\cos\delta+d_0\cos(\delta/2)\sin\delta}{(\cos\delta)^{d_0+1}} \\
+ &< -\frac{1}{\cos^3\delta}+\frac{5\varepsilon(\cos\delta)^{2-d_0}}{2\cos^3\delta}
+ \le -\frac{39}{40\cos^3\delta}<0,
+\end{align*}
+so $\delta=0$ is the unique root and $(-1,\varepsilon)$ is a single vertical segment with $m_{\mathrm{glob}}=1$.
+
+\section{Eigenfunction triples: Proof of Theorem~\ref{thm:C} (Question~9.3)}\label{sec:triples}
+
+\subsection{Five-class partition, permutation invariance, and Classes~1--3}\label{subsec:triples-low}
+If $\Phi_k\not\equiv 0$, evaluating $\lambda_k=\Delta\Phi_k/\Phi_k$ where $\Phi_k\ne 0$ forces $\lambda_k\in\R$ (if $\Phi_k\equiv 0$, taking $\lambda_k\in\R$ loses no real solutions). By elliptic interior regularity, each $\Phi_k$ is real analytic on $B=B_R(x_0)$ and expands on $B_R(0)$ uniquely in solid harmonics as $\Phi_k(x)=\sum_{l=0}^\infty H_{k,l}(x)B_l(\lambda_k|x|^2)$ with $\limsup_l\|H_{k,l}\|_{L^2(S^2)}^{1/l}\le 1/R$ (providing the exact analytic continuation criterion for local germs to extend to $B_R(0)$ with $P(x)=\sum_{i<j}|\nabla\Phi_i\times\nabla\Phi_j|^2>0$).
+
+By real analyticity on connected $B$, either some mode is constant (Class~1), or all modes are nonconstant and some pair is dependent ($\nabla\Phi_1\times\nabla\Phi_2\equiv 0$, Class~2), or all three modes are nonconstant and pairwise independent on a dense open subset. In Class~2, $\Phi_2=f(\Phi_1)$ with $\lambda_1\ne\lambda_2$ forces $f''\not\equiv 0$ (else $f=\alpha\Phi_1+\beta$ forces $\alpha=0$), so $|\nabla\Phi_1|^2=(\lambda_2f-\lambda_1\Phi_1f')/f''$ depends only on $\Phi_1$, making $\Phi_1$ isoparametric in $\R^3$ and hence a function of distance $t$ to a plane, line (missing $B$), or point (outside $B$).
+
+When all three modes are nonconstant and pairwise independent, write $\Phi_3=F(\Phi_1,\Phi_2)$ on any subball where $q=(\Phi_1,\Phi_2)$ is a submersion. Then $G:H=L_{\mathrm{dr}}:=\lambda_3 F-\lambda_1\Phi_1F_a-\lambda_2\Phi_2F_b$ ($H=D^2F$). Here $H\not\equiv 0$ (else $F$ is affine and distinct $\lambda_k$ force $\Phi_3\equiv 0$), so $G$ lies in a proper affine plane along every fibre arc, proving $m\le 3$ for all nonconstant triples. Passing from $(\Phi_1,\Phi_2)$ to $(\Phi_1,\Phi_3)$ acts on $G$ by fibrewise-constant congruence $M=\bigl[\begin{smallmatrix}1&0\\F_a&F_b\end{smallmatrix}\bigr]$ (invertible where $F_b\ne 0$), proving that generic $m$ is invariant under all permutations in $S_3$. Along any real-analytic connected fibre arc $\gamma(\tau)$ ($\dot\gamma=V$), $g(\tau)=G(\gamma(\tau))$ has $m=1\iff VG\equiv 0$ and $m\le 2\iff VG\wedge V^2G\equiv 0$ (since on any interval with $g'\ne 0$, $(g'/|g'|)'=0$ fixes a constant unit direction $e_0$, and real analyticity extends $v\cdot(g(\tau)-g(\tau_1))=0$ for all $v\perp e_0$ across isolated zeros of $g'$). Consequently, pairwise-independent nonconstant triples partition into mutually exclusive Classes~3 ($VG\equiv 0$), 4 ($VG\not\equiv 0,VG\wedge V^2G\equiv 0$), and 5 ($VG\wedge V^2G\not\equiv 0$). Any nontrivial Euclidean Killing field $K$ preserving $\Phi$ is proportional to $V$ on the dense open set $\{K\ne 0\}\cap\{V\ne 0\}$ and satisfies $KG=0$, forcing $VG\equiv 0$ (Class~3); conversely, Lemma~\ref{lem:core-c1c2}(C2) produces a global nonvanishing Killing field in Class~3 (translational, rotational off axis, or helical with regular Fourier--Bessel expansion across the axis), so Classes~4 and~5 admit no nontrivial continuous Euclidean symmetry.
+
+\subsection{Ordinary \texorpdfstring{$m=2$}{m=2} triples: Rational Frobenius closures}\label{subsec:triples-m2}
+In $m=2$, normalize $q=L_{\mathrm{norm}}(a,b)\in\{(a,b),(b,a),(a,a+b)\}$ so $G=C(q)+tD(q)$ with $D_{22}=1,C_{22}=0,t=G_{22},Vt\ne 0$ and basic affine drift $\Delta q=P_{\mathrm{dr}}(q)$. For distinct real $\lambda_1,\lambda_2$, $C\not\parallel D$ identically, so the resultant $\Res(C,D)=C_{11}^2-4C_{11}C_{12}D_{12}+4C_{12}^2D_{11}$ is generically nonzero.
+
+\begin{proposition}[Recovery of $J_3$ and sound $89/85/84/83$ rational Frobenius closures]\label{prop:m2-dag}
+On the ordinary open locus where $q$ is a submersion, $Vt\ne 0$, $\Res(C,D)\ne 0$, and the characteristic dichotomies of $D$ hold:
+\begin{enumerate}
+\item Either $\Phi$ lies locally in Case~1 (plane/point family $\Phi_k=U_k(r)+hV_k(r)$, $\Delta_\Sigma h=\mu_hh+\eta_h$) or Case~2 (complex unit-potential family $\Phi_k=\Re F_k(s)$, $(\nabla s)^2=1,\Delta s=n/s,n\in\{0,1,2\}$), or the third spatial jet $J_3=\partial_x^3 q$ is uniquely recovered linearly from $(q,J_1,J_2,C^{\le 3},D^{\le 3})$ via $\partial_x(\Delta q-P_{\mathrm{dr}})=0$, $\partial_x^2\cL_{\mathrm m}=0$, and $\partial_x(\cB_{\mathrm m},\cE_{\mathrm m})=0$.
+\item Every characteristic condition in $\cE_{\mathrm m}$ translates frame-independently and rationally to normalized $q$-coordinates via $\kappa=dq_1+\theta\,dq_2$ ($D(\kappa,\kappa)=0$, $A_c=C(\kappa,\kappa)\ne 0$, $D_0^{(q)}=\partial_{q_2}-\theta\partial_{q_1}$):
+\[
+ d(A_c^{-1/2}\kappa)=-A_c^{-1/2}k_c^{(q)}\,dq_1\wedge dq_2,\qquad
+ \frac{c_r}{\rho}=(2D_{12}+\theta)\theta_{q_1}+\theta_{q_2},
+\]
+and $(\dagger_q):=k_c^{(q)}Q_2(\ell,\ell)+(D_0^{(q)}k_c^{(q)}+(k_c^{(q)})^2)(\ell q_2)^2=\sigma^{-1}D^2\sigma(\ell,\ell)$ ($\sigma=|\nabla r|^{-1}$), encoded via the trace-free real projection $(PMP)^\circ$ with $0$ auxiliary variables if $\det D\equiv 0$, $1$ real variable $\theta$ if $\det D<0$, and $10$ real variables $(\Re\theta,\Im\theta,\Re\ell_i,\Im\ell_i)$ if $\det D>0$.
+\item Carrying $(C^{\le 4},D^{\le 4})$ ($60$ entries) plus $(\lambda_1,\lambda_2,\lambda_3,q,J_1,J_2)$ ($23$ entries) closes base prolongation at order $r_b=5$ via Koszul duality ($I_d=S_d$ for $d\ge 3$, bypassing the rank-$19/20$ obstruction at $r_b=4$), yielding sound rational first-order Frobenius systems over $\Q$ on exact base dimensions \textbf{89} (pairwise-independent nonconstant modes, adjoining $(f,f',H)$ with $f_a,f_b,H\ne 0$), \textbf{85} (dependent pair $b=f(a)$, adjoining $(f,f')$ with $D_{11}=0\in E_0,C_{11}>0$), and \textbf{84} (constant $c\equiv c_0\ne 0$; \textbf{83} if $c_0\equiv 0$). By Noetherian ideal stabilization, a local real-analytic ordinary $m=2$ triple realizing that branch exists iff $u_0\in Z_*=\{I_{k_*}=0\}\subset U_{\mathrm{st}}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Inhabitation of every closure branch]\label{rem:m2-dag-examples}
+Explicit triples outside Cases~1 and~2 inhabit all three closure branches at the regular point $p_1=(1,1,1)$:
+\begin{itemize}
+\item \emph{Branch \textbf{84}/\textbf{83} (rank-one):} $(I_0(\rho)\phi z,I_0(2\rho)\phi z,c_0)$ ($c_0=1$ for \textbf{84}, $\lambda=(1,4,0)$; degenerate $c_0=0$ for \textbf{83}).
+\item \emph{Branch \textbf{85} (dependent pair):} $(I_0(\rho),I_0(2\rho),I_0(3\rho)\phi z)$ ($\lambda=(1,4,9)$), with $X_1(\ell_i,\ell_i)=\sqrt 2\,I_1(\sqrt 2)\ne 0$ for $\ell_{1,2}=(-1,1,\pm\sqrt 2\,i)\in(\nabla\rho)^\perp$.
+\item \emph{Branch \textbf{89} ($\det D<0,k_c\equiv 0,c_r\equiv 0$):} $\Phi_k=\cosh(\sqrt k\,z)+I_0(\sqrt k\,\rho_t)$ ($k=1,2,3$) with tilted cylinder radius $\rho_t=\sqrt{x^2+(\frac45 y+\frac35 z)^2}$, where $G_{(z,\rho_t)}=\bigl(\begin{smallmatrix}1&t\\t&1\end{smallmatrix}\bigr)$ has constant $D=\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, closed unit characteristic $1$-forms $dz,d\rho_t$ (so $k_c\equiv 0,c_r\equiv 0$), $D^2 z\equiv 0$, and $D^2\rho_t(\ell_{r,j},\ell_{r,j})=5/\sqrt{74}\ne 0$ at $p_1$.
+\end{itemize}
+All three lie outside Case~2 (which requires $\det D>0$) and outside Case~1 (since any basic $r$ with $|\nabla r|=1$ in branches \textbf{84}/\textbf{85} must be $\pm\rho+\text{const}$, whose cylindrical levels are neither planes nor spheres).
+\end{remark}
+
+\subsection{Ordinary \texorpdfstring{$m=3$}{m=3} triples: Finite line constructions and constant-\texorpdfstring{$\ell$}{l} families}\label{subsec:triples-m3}
+For $m=3$ with $q=(a,b)$ a submersion and $c=f(a,b)$ ($H=D^2f\ne 0$), put $W=(f_a,f_b)$, $v_{\mathrm{hor}}=V\cdot\ell$, $p_f(\ell)=\det(D_\ell W,D_\ell^2 W)$, and $J_{\mathrm{sym}}(\ell)=8v_{\mathrm{hor}}^3p_f(\ell)$ on the complex null conic $\ell\cdot\ell=0$. Across the mutually exclusive Hessian types at an ordinary seed:
+\begin{itemize}
+\item \emph{Invertible $H$ or moving rank-$1$ $H$ ($d\pi\ne 0$):} On the null conic, $p_f|_{\ell^2=0}\not\equiv 0$, and the seven reduced-Laplacian rows $P_1=\det D\Phi,P_{i+1}=\cL P_i$ ($i\le 6$) close a deterministic finite real-root line construction at spatial order $12$ with free fibre dimension $r_*=0$ for definite $H$ ($\det H>0$), moving rank-$1$ $H$, and indefinite $H$ with $0$ or $\ge 2$ persistent common root pairs $(\ell,\bar\ell)$ of $p_f=D_\ell p_f=0$ off $v_{\mathrm{hor}}=0$ solving $(Dq\,\ell)^{\mathsf T}H\overline{Dq\,\ell}=0$; and $r\in\{0,2\}$ when a unique such persistent pair exists.
+\item \emph{Constant rank-$1$ $H\propto(1,\pi)^{\mathsf T}(1,\pi)$ (pairwise independent):} Writing $r=a+\pi b$ and $c=g(r)+db$ closes a finite line construction at spatial order $4$ in $r$ and base order $6$ in $g$ with $r_*=0$ (adjoining $|VG\wedge V^2G|^2>0$).
+\item \emph{Constant third mode ($\lambda_3c_0=0$):} Basic normal $A(q)$ ($A:VG=0$) gives finite line constructions at orders $4$ ($r_*\le 8$), $5$ ($r_*\le 4$), $6$ ($r_*\le 18$), or the distance sub-branch $a=h_1(t),\Delta b=\lambda_2 b$ with $VG\wedge V^2G\ne 0$.
+\end{itemize}
+
+In the unique-pair indefinite branch with constant null line $\ell=(1,i,0)$ ($w=x+iy$), we obtain two explicit infinite-dimensional ($r=2$) families parametrized by an arbitrary holomorphic function $h(w)$ ($h'\ne 0$):
+
+\begin{proposition}[Constant-$\ell$, $r=2$ families]\label{prop:m3-constl}
+Let $\Phi=(a,b,c)$ be a real-analytic $m=3$ triple with invertible $H$, $V\cdot\ell\ne 0$, $p_f(\ell)=0$, and $(Dq\,\ell)^{\mathsf T}H\overline{Dq\,\ell}=0$ at constant $\ell=(1,i,0)$.
+\begin{enumerate}
+\item Adding $\partial_w(b_w/a_w)=0$ yields uniquely (up to rescalings, swaps, and zero-eigenvalue shift)
+\[
+ a=e^{\alpha z}\Re h(w),\qquad b=e^{\beta z}\Im h(w),\qquad c=ab,\qquad
+ (\lambda_1,\lambda_2,\lambda_3)=(\alpha^2,\beta^2,(\alpha+\beta)^2),
+\]
+with $\alpha,\beta\in\R\setminus\{0\}$, $\alpha\ne\pm\beta,-2\beta$, $\beta\ne -2\alpha$, and $h$ holomorphic ($h'\ne 0$); conversely every such $(\alpha,\beta,h)$ gives an $m=3$ triple on a dense open set.
+\item Without $\partial_w(b_w/a_w)=0$, the branch also contains the irreducible-cubic family
+\[
+ a=e^z\Re h(w),\qquad b=e^{2z}\bigl(\Re(h(w)^2)+c_0\bigr),\qquad c=2ab-\tfrac43 a^3\qquad (c_0\in\R\setminus\{0\}),
+\]
+with $\lambda=(1,4,9)$, global $m\le 3$ (via $\tr(HG)$), $m=3$ generically (e.g.\ $h=w$ or $h=w+w^2/2$), and affine-inequivalent to $c=ab$ since $c-2ab+\frac43 a^3=0$ obeys no nonzero quadratic relation in $(a,b,c)$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Explicit verified witnesses across all five classes}\label{subsec:triples-wit}
+Every class in Theorem~\ref{thm:C} and every rank $m\in\{1,2,3,4\}$ is inhabited on explicit open balls:
+\begin{enumerate}
+\item \emph{Class~1 ($m=4$):} $a=e^x+e^y+e^z$, $b=e^{2x}+e^{2y}+e^{\sqrt 5 x}\cos y$, $c=1$ ($\lambda=(1,4,0)$) has $|\det(VG,V^2G,V^3G)|>1$ and $|V|>0$ certified in $50$-digit interval arithmetic on the cube enclosing the explicit ball $B_{10^{-6}}(\frac12,\frac13,\frac14)$, hence $m=4$ everywhere on that ball.
+\item \emph{Class~2 (dependent pair):} $(z,e^z,e^{2x})$ ($\lambda=(0,1,4)$), global on every ball in $\R^3$ ($(\nabla z\times\nabla e^{2x})_2=2e^{2x}>0$).
+\item \emph{Class~3 (helical $m=1$):} $(J_0(\rho),J_1(2\rho)\cos(\phi-z),J_1(3\rho)\sin(\phi-z))$ ($\lambda=(-1,-5,-10)$), killed by $\partial_\phi+\partial_z$ and rank~$2$ everywhere on $B_{1/10}(0)$ (alternating Bessel bounds force the $(x,y)$-Jacobian of $(\Phi_2,\Phi_3)$ strictly above $1$).
+\item \emph{Class~4 (plane $m=2$):} $(\cos x+\cos y)(e^z,e^{2z},e^{3z})$ ($\lambda=(0,3,8)$) on $B_{1/4}(1,1,0)$, where $V_1=-(\cos x+\cos y)\sin y\,e^{3z}<0$ everywhere and $m=2$ globally.
+\item \emph{Class~5 ($m=3$):} Global cubic $a=e^xy,b=e^{2x}(x+z-2y^2),c=a^3+ab$ ($\lambda=(1,4,9)$, $V_1=e^{3x}>0$ globally on $\R^3$, exact fibre parabola $G_{11}=T+a_0^2,G_{22}=2T^2+(4b_0+16a_0^2)T+4b_0^2$ in $T=e^{2x}$); holomorphic $a=e^z\Re(w+w^2/2),b=e^{2z}\Im(w+w^2/2),c=ab$ on $B_{1/2}(1,2,0)$; irreducible cubic $a=e^zx,b=e^{2z}(x^2-y^2+\frac12),c=2ab-\frac43 a^3$ on $B_{1/2}(1,2,0)$; plus moving rank-$1$ distance cones $\Phi_k=(\cos(\phi/2)/\sqrt\rho)L_k(t)$ ($t=\sqrt{(\rho-R_{\mathrm c})^2+z^2},L_k''+L_k'/t=\lambda_k L_k$), quintic $c=a^5+ab$, constant rank-$1$ cylinder $a=e^x+e^{-x}+e^y+e^z,b=e^{2x}+e^{-2x}+e^{2y}+e^{2z},c=a^2-b-2$, and tangent-drift $a=e^z\cos x\cos y,b=e^{2z}\sin x\sin y,c=ab$ ($L_{\mathrm{dr}}\equiv 0$).
+\end{enumerate}
+
+\section{Global heat flows, \texorpdfstring{$m=3,4$}{m=3,4}, parametrization, obstructions, and fixed systems: Proof of Theorem~\ref{thm:D} (Question~9.1)}\label{sec:global-flows}
+
+\subsection{Generic rank partition, \texorpdfstring{$M_{\mathrm{gen}}=4$}{Mgen=4}, and Zaremba's \texorpdfstring{$m=3$}{m=3} correction}\label{subsec:m34}
+Part~(1) of Theorem~\ref{thm:D} is immediate from Proposition~\ref{prop:reach} and Theorem~\ref{thm:surfaces}. For Part~(2), let $M_{\mathrm{gen}}=\max_B m_{\mathrm{arc}}\in\{1,2,3,4\}$, attained at $x_0$ with regular snapshot pair $s_{\mathrm{pair}}=(a_i,a_j)$ and $k=M_{\mathrm{gen}}-1$. Both $|\nabla a_i\times\nabla a_j|^2$ and the nonzero $k\times k$ minor of $(Z_s^jG_s)_{j\ge 1}$ at $x_0$ are real analytic on connected $B$ and not identically zero, so their simultaneous nonvanishing set is open dense, proving $U_{\mathrm{gen}}=\{m_{\mathrm{arc}}=M_{\mathrm{gen}}\}$ is open dense in $B$.
+
+\begin{itemize}
+\item \emph{$M_{\mathrm{gen}}=1$:} $Z_sG_s\equiv 0$ everywhere and Lemma~\ref{lem:core-c1c2}(C2) yields a Killing field $K=a_0+\omega\times x$ killing $u$ on $B\times I$. A zero $K(x_0)=0$ forces $\nabla u(x_0,t)\in\R\omega$, contradicting spanning, so $K$ is nonvanishing on $B$ and descends to one $2$D parabolic PDE on simply connected $M_0$.
+\item \emph{$M_{\mathrm{gen}}=2$:} Covered by Theorem~\ref{thm:B} when $m_{\mathrm{arc}}\equiv 2$ or $m_H\equiv 2$. Even if exceptional $m_{\mathrm{arc}}=1$ plaques occur, every regular box $U_0\subset U_{\mathrm{gen}}$ has $D_1\not\propto G_q$ somewhere by Lemma~\ref{lem:core-c1c2}(C1) (else $u_t\equiv 0$, contradicting spanning); fixing $G_*$ and $D_1$ once on a connected subbox and re-centring off the finitely many nonzero length-$23$ denominators yields an admissible seed in $U_{\mathrm{gen}}$.
+\item \emph{$M_{\mathrm{gen}}=3$ ($r_{\mathrm{var}}=2$ on $U_{\mathrm{gen}}$):} In basic-drift snapshot labels $q_{\mathrm{snap}}$, the Frobenius orthogonal complement of $\spn\{D_1,D_2\}$ is spanned by a nonzero basic symmetric matrix $H_{\mathrm{Frob}}(q)=\bigl(\begin{smallmatrix}a&b\\b&c\end{smallmatrix}\bigr)$, forcing $D_q^2f=\psi H_{\mathrm{Frob}}$ and mixed-partial equations $c\psi_1-b\psi_2=(b_2-c_1)\psi$, $a\psi_2-b\psi_1=(b_1-a_2)\psi$:
+  \begin{itemize}
+  \item \emph{Case~3a ($\det H_{\mathrm{Frob}}\not\equiv 0$):} $(f,f_1,f_2,\psi)$ obeys a closed $4$-dimensional first-order linear spatial system with no time derivatives, so $f(\cdot,t)$ lies in a $\partial_t$-invariant subspace $\cF'$ of dimension $\le 4$ containing $1$, classified by the four real Jordan normal forms of $\partial_t|_{\cF'}$ (including all $\lambda=0$ couplings to $1$). When the eigenvalues on $\cF'/\R$ are distinct nonzero real $\lambda_1,\lambda_2,\lambda_3$, picking four times $t_0,\dots,t_3\in\operatorname{int}(I)$ with invertible $(e^{\lambda_k t_j})$ expresses each $\Phi_k$ as a finite linear combination of global snapshots $u(\cdot,t_j)$, extending $\Delta\Phi_k=\lambda_k\Phi_k$ and rank~$2$ to all of $B$ and placing $(\Phi_1,\Phi_2,\Phi_3)$ in Theorem~\ref{thm:C}.
+  \item \emph{Case~3b ($\det H_{\mathrm{Frob}}\equiv 0$, $H_{\mathrm{Frob}}=vv^{\mathsf T}$, $v=(\cos\theta,\sin\theta)^{\mathsf T}$):} Putting $X=(-\sin\theta,\cos\theta)\cdot\nabla_q$, either $X(\theta)\ne 0$ ($\dim V_{\mathrm{loc}}\le 3$), or $\theta$ is constant (parallel envelope $f=c(t)\alpha+g(\beta,t)$, including $c_0\alpha e^{\lambda t}+g(z,t)$), or $X(\theta)\equiv 0$ with $\theta'\ne 0$ (curved envelope $f=c_0(t)+c_1(t)q_1+c_2(t)q_2+\int_{\theta_0}^\theta(q_1\cos\tau+q_2\sin\tau-p(\tau))\tilde\psi(\tau,t)\,d\tau$ along $q_1\cos\theta+q_2\sin\theta=p(\theta)$).
+  \end{itemize}
+  \emph{Correction to Zaremba's 1889 $m=3$ list:} In cylindrical coordinates $(r,\theta_{\mathrm{cyl}},z)$ ($r>0,0<\theta_{\mathrm{cyl}}<\pi$), the curved-envelope weighted-cone pair $(q_1,q_2)=(H,Hs)$ with $H=\sqrt{2/r}\cos(\theta_{\mathrm{cyl}}/2)=\sqrt{r+x}/r$ and $s=r+z$ satisfies $\Delta H=\Delta(Hs)=0$, $|\nabla H|^2=1/(2r^3)$, $\nabla H\cdot\nabla s=-H/(2r)$, $|\nabla s|^2=2$, and $\Delta s=1/r$. Thus $r_{\mathrm{var}}=2$ ($m_{\mathrm{arc}}=3$), and every profile $u=HF(s,t)+c$ solving $F_t=2F_{ss}$ (e.g., $u=Ht^{-1/2}e^{-s^2/(8t)}$, Figure~\ref{fig:cone}) is a spanning $m=3$ heat flow not present in Zaremba's $m=3$ list (which permitted only $c_0\alpha e^{\lambda t}+g(\beta,t)$ with $\beta$ a distance function, or $\le 3$ exponentials).
+\item \emph{$M_{\mathrm{gen}}=4$ ($r_{\mathrm{var}}=3$ on $U_{\mathrm{gen}}$):} $D_l:D_q^2f=0$ ($l=1,2,3$) forces $D_q^2f\equiv 0$, so $\dim V_{\mathrm{loc}}=3$ with global real-analytic basis $(1,\phi_1,\phi_2)$ formed from spanning snapshots. Analyticity propagates $\Delta q_{\mathrm{aff}}=Cq_{\mathrm{aff}}+d$ ($q_{\mathrm{aff}}=(\phi_1,\phi_2)$, $C\in\R^{2\times 2}$ nonscalar constant) and $u=c_0+we^{tC}q_{\mathrm{aff}}+\int_0^t we^{sC}d\,ds$ to all of $B\times I$, spanning iff $w,wC$ are independent and $|\nabla\phi_1\times\nabla\phi_2|>0$ on $B$, with $H_0\subset H_q\subset H_{q_{\mathrm{aff}}}\subset E_{\mathrm{rel}}$. The witness $\alpha=e^x+e^y$, $\beta=e^{\sqrt 2 x}+e^{\sqrt 2 z}$, $u=e^t\alpha+e^{2t}\beta$ satisfies $\det(Z_qG_q,Z_q^2G_q,Z_q^3G_q)(0)=-1536\sqrt 2\ne 0$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{cone.pdf}
+\caption{Three isothermal curves of the weighted-cone $m=3$ family $u=Ht^{-1/2}e^{-s^2/(8t)}$ ($H=\sqrt{r+x}/r,s=r+z$) drawn on the section $H=1$, parametrized by $(x,y,z)=(r^2-r,r\sqrt{1-(r-1)^2},s-r)$. Left: dots mark $r=1$. Right: temperature profiles over time, with dots marking maxima at $t=s^2/4$.}
+\label{fig:cone}
+\end{figure}
+
+\subsection{Exact Hilbert-space linear parametrization via coisometries}\label{subsec:param}
+At any admissible local analytic seed $(q_{\mathrm{loc}},\xi)$ (either $r_{\mathrm{var}}=0$, or $r_{\mathrm{var}}\ge 1$ with $D_1\not\propto G_*$ and regular mark $\xi$ for the length-$23$ Smith closure), local Gevrey-$2$ Cauchy/torsion traces $(d,h)$ reconstruct the local basic heat flow uniquely via Picard simplex iteration, and each ray coefficient $P_n(\theta,t)$ in Proposition~\ref{prop:reach}(2) is a finite linear combination of $d$ and finitely many $h_\nu^{(m)}(t)$ with smooth coefficients.
+
+Fix strictly nested compact subintervals $J_1\Subset\operatorname{int}(J_2)\Subset\dots$ exhausting $I$ and $s_l:=1-2^{-l}\uparrow 1$. For each triple of positive integer sequences $\mathrm w=(A_l,B_l,C_l)_{l\ge 1}$, form the real separable Hilbert space $\cX_{\mathrm w}=\R^{m_d}\oplus\bigoplus_\nu L^2(I,\omega_\nu)$ ($\omega_\nu=C_l^{-1}B_l^{-2k_\nu}$ on $J_l\setminus J_{l-1}$) and a surjective partial isometry (coisometry) $U_{\mathrm w}:\ell^2\to\cX_{\mathrm w}$ (unitary when $\dim\cX_{\mathrm w}=\infty$, and orthogonal projection onto an orthonormal basis when $r_{\mathrm{var}}\ge 1$ and $m_f=0$, so $\dim\cX_{\mathrm w}=m_d<\infty$). Realizing the weighted Gevrey-$2$ and $P_n$ Sobolev norms
+\begin{equation}\label{eq:energy-32}
+ \sum_{l\ge 1}\frac{1}{C_l}\left[
+ \sum_{\nu,j\ge 0}\frac{\|h_\nu^{(j)}\|_{L^2(\operatorname{int}(J_l))}^2}{B_l^{2k_\nu}A_l^{2j}(j!)^4}
+ +\sum_{n\ge 0}s_l^{2n}\sum_\Theta\sum_{\substack{0\le a,b\le 3\\ 0\le c\le 2}}\|\partial_\alpha^a\partial_\beta^b\partial_t^c P_n(\Theta(\alpha,\beta),t)\|_{L^2(\Omega_l)}^2
+ \right]
+\end{equation}
+via bounded functionals $\{l_i\}$ on $\cX_{\mathrm w}$ (moving derivatives onto a $C_c^\infty$ orthonormal basis by integration by parts), the positive contraction $T_{\mathrm w}=\operatorname{s-lim}_{N\to\infty}(I+\sum_{i=1}^N l_i\otimes l_i)^{-1}$ satisfies $\ran(T_{\mathrm w}^{1/2})=\{x\in\cX_{\mathrm w}:\sum_i|l_i x|^2<\infty\}$. Mapping $\zeta\in\ell^2$ to $(d,h)=T_{\mathrm w}^{1/2}U_{\mathrm w}\zeta$ produces a continuous linear map $\cT_{\mathrm w}:\ell^2\to C^\infty(B\times I)$ such that $\bigcup_{\mathrm w}\cT_{\mathrm w}(\ell^2)$ equals all global classical heat solutions basic on $q_{\mathrm{loc}}$ near $\xi$. Restricting to the closed subspace $\cH_{\mathrm w}\subset\ell^2$ orthogonal to the countable evaluation differences on a dense subset of $H_q\times I$ yields $V(q)=\bigcup_{\mathrm w}\cT_{\mathrm w}(\cH_{\mathrm w})$ exactly.
+
+\subsection{Two global-only obstructions}\label{subsec:obstructions}
+\begin{proposition}[Global obstructions for $m_{\mathrm{arc}}=2$ and $m_{\mathrm{arc}}=m_H=3$]\label{prop:obstructions}
+\leavevmode
+\begin{enumerate}
+\item On $B_5(0,0,\pi)\times I$, the map $q=(e^p\cos\theta,\,e^p\sin\theta)$ with $p=e^x\cos y$ and $\theta(z)=z+\frac12\sin(z/2)$ is a global real-analytic submersion whose connected fibres carry the global spanning $m_{\mathrm{arc}}=2$ heat flow $p+e^{-t}\sin z+e^{-4t}\sin 2z$, yet every global $u\in V(q)$ is stationary of rank $\le 1$.
+\item On $\R^3\times I$, $p=e^x\cos z+e^y\sin z$, $s=-e^x\sin z+e^y\cos z$ is a global real-analytic submersion ($|\nabla p\times\nabla s|\ge\frac{\sqrt 3}{2}(e^{2x}+e^{2y})>0$) with $m_{\mathrm{arc}}=m_H=3$ on $B_2(0)$, carrying the spanning flow $(p-s)+(p^2+s^2)e^{4t}$ on $B_{\pi/4}(0)\times I$, yet on $B_2(0)\times I$ no global scalar spanning heat flow constant even on the connected integral curves ($\cL u=0$) exists.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In (1), any $u\in V(q)$ has $F_{pp}=0$ (varying $y$ at fixed $p$), so $u=A(\theta(z),t)+pB(\theta(z),t)$ with $\psi_A,\psi_B$ solving $\psi_{zz}=\psi_t$ on $(\pi-5,\pi+5)\times I$ and $\psi(\sigma(z),t)=\psi(z,t)$ for $\sigma(z)=\theta^{-1}(\theta(z)+2\pi)$ ($\sigma(0)=2\pi,\sigma'(0)=5/3,\sigma''(0)=0$). Differentiating yields $(\sigma'^2-1)\psi_{\zeta\zeta}+\sigma''\psi_\zeta=0$; any nonconstant solution separates as $d_0+c_0e^{\lambda t}S(z-2\pi)$ ($S''=\lambda S,S(0)=0,S'(0)=1$) obeying $S'(-2\pi)=5/3,S''(-2\pi)=0$, impossible for all $\lambda\in\R$. Thus $u=a_0+b_0 p$.
+
+In (2), $w=p+is=(e^x+ie^y)e^{-iz}$ obeys $\Delta w=0$, $\nabla w\cdot\nabla\bar w=2|w|^2$, and $\nabla w\cdot\nabla w=-\frac12 w^2+\frac12\bar w^2 e^{-4iz}$. Differentiating $G:D_q^2F=F_t$ twice in $z$ forces $F_{pp}=F_{ss},F_{ps}=0$, yielding $u=c_0+c_1p+c_2s+c_3(p^2+s^2)e^{4t}$ globally by analyticity. Writing $(c_1,c_2)=\rho(\cos\alpha,\sin\alpha)$, along $\{(0,0,z):|z|<2\}\subset B_2(0)$ we have $\nabla(c_1p+c_2s)\times\nabla(p^2+s^2)=2\sqrt 2\,\rho\sin(\frac{\pi}{4}-z-\alpha)(\nabla p\times\nabla s)$, which vanishes at some $z_*\in(-2,2)$ since the interval has length $4>\pi$.
+\end{proof}
+
+\subsection{Fixed-system global spanning criteria on \texorpdfstring{$\cM=P(TM_q)$}{M=P(TMq)}}\label{subsec:fixed}
+For a prescribed $C^2$ submersion $q:B\to\R^2$, let $\Phi_{p,[\omega]}(u)(t)=\omega\cdot\nabla_p F_u(p,t)$ on $\cM_0=q(B)\times\R\PP^1$, with $Z_k=\{\rk\Phi_z\le k\}$, $S_k^{\mathrm{str}}=Z_k\setminus Z_{k-1}$, $S_{\ge 4}=\cM_0\setminus Z_3$, and $B_1=\{p:\{p\}\times\R\PP^1\subset Z_1\}$. Clearly $u\in V(q)$ spans on $B\times I$ iff $\Phi_z(u)\ne 0$ for all $z\in\cM_0$. If $p\in B_1$, generalized eigenspace decomposition of $\partial_t$ on the connected interval $I$ yields $\epsilon\in\R$ with $\dim(E_1+E_2)=\rk\Phi_{p,e_1+\epsilon e_2}\le 1$, forbidding spanning; thus $Z_0\ne\emptyset$ or $B_1\ne\emptyset$ forbids global spanning flows.
+
+When $Z_0=\emptyset$, local snapshot pairs equip $q(B)$ with a canonical real-analytic $2$-manifold structure $M_q$ and projectivized tangent bundle $\cM=P(TM_q)$ on which $\Phi_z(u)$ is real analytic. If each $S_k^{\mathrm{str}}$ ($k=1,2,3$) has a countable cover by compact subsets of $C^1$ submanifolds of dimension $\le k-1$, projecting the codimension-$k$ zero bundle to a finite-dimensional test space $E\subset V(q)$ has measure zero, so Baire category on the Fr\'echet space $V(q)$ produces a dense $G_\delta$ of spanning flows.
+
+In the degenerate regime $Z_3=\cM,Z_0=B_1=\emptyset$, the $\epsilon$-lemma yields a monic polynomial $P_p(z)$ of degree $r_0\in\{2,3\}$ killing $d_p F_u$. Any nonconstant root $w(p)$ must be non-real with multiplicity $\mu\ge 2$ (from comparing leading $t$-degrees in $\nabla_p F_{u,t}=\partial_t\nabla_p F_u$), forcing $r_0\ge 2\mu\ge 4$, contradiction; hence $P$ is constant and $\dim(V(q)/\ker P(\partial_t))\le 1$. When $r_{\mathrm{var}}\equiv 0$ and identifications are isometric ($L_x\equiv L_y$), Bieberbach's theorem (translation), radial ODEs (rotation/unrolled screw), and smooth global screw-invariant Bessel modes $J_{|m|}(\eta r)e^{im(\theta-z/h)}e^{-(\eta^2+m^2/h^2)t}$ (screw axis in $B$ with single-orbit fibres) give $\rk\Phi_z=\infty$, contradicting $Z_3=\cM$, while fixed points or $\gamma_n\to\mathrm{id}$ give $Z_0\ne\emptyset$. In non-isometric Killing or non-Killing ($D_1\not\propto G_*$) regimes, coprimality of $(G_*,D_1)$ closes a $4\times 4$ system at each root of $P$, yielding $\dim V(q)\le 1+4\deg P\le 13$ (or $\le 1+2\deg P\le 7$ when $G_x-G_y=\alpha G_x$), reducing global spanning to a finite-dimensional linear test. Finally, when $Z_3\subsetneq\cM$ and $Z_0=B_1=\emptyset$, Cartan's theorem makes $Z_1,Z_2,Z_3$ real-analytic subsets of $\cM$; avoiding the union $S^*\subset S_1^{\mathrm{str}}\cup S_2^{\mathrm{str}}$ of strata $N\subset S_k^{\mathrm{str}}$ with $\dim N\ge k$ is necessary, and applying the Baire argument in $u_0+V_0$ ($V_0=\{v\in V(q):\Phi_z(v)=0\ \forall z\in S^*\}$) is sufficient.
+
+\section*{Verification scope}
+A ten-module formalization in unmodified stock Lean~4.33.1 (\texttt{Heat.Sweep}, \texttt{Heat.Sextic}, \texttt{Heat.Ordinary}, \texttt{Heat.Gram}, \texttt{Heat.Chord}, \texttt{Heat.Iterates}, \texttt{Heat.Obstructions}, \texttt{Heat.Jets}, \texttt{Heat.Fibre}, and \texttt{Referee}, replayed with \texttt{leanchecker --fresh Referee}) verifies, using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, the complete homogeneous sextic generator characterization (\texttt{Referee.sextics}), the two-measurement uniqueness dichotomy over a prescribed quartic (\texttt{Referee.quartic}), the Hilbert-space Gram criterion (\texttt{Referee.rows}), and supporting moment, chord, iterate, and obstruction lemmas. The analytic, geometric, global surface, finite-chain, Frobenius closure, and fixed-system theorems in Sections~\ref{sec:global}--\ref{sec:global-flows} are proved in the written arguments above, accompanied by exact symbolic and interval-arithmetic Python/SymPy scripts checking algebraic identities, differential operators, rank bounds, normal forms, and all explicit witnesses across Questions~9.1--9.4 (without expanding the unenumerated high-dimensional real-root cell lists noted in Remark~\ref{rem:scope}).
+
+\section*{Acknowledgements and Use of Automated Tools}
+I used large language models and symbolic computation to assist with exploring proof strategies, checking algebraic identities and examples, and preparing the Lean~4 formalization. The formal statements listed above were independently checked with the unmodified Lean~4.33.1 kernel and \texttt{leanchecker}. I take full responsibility for all mathematical arguments, verifications, and conclusions in this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{Questions}
+F. Alderliefste (coord.),
+\emph{Forgotten open questions from classical works of mathematics, the Nine Chapters to Ernst Steinitz},
+\href{https://hexagonmath.org/pdf/2612.07480}{Hexagon 2612.07480v2} (2026), 19--20,
+\href{https://github.com/KokunoYumeto/forgotten-open-questions/blob/main/source/q09.tex}{Question~9}.
+
+\bibitem{Amaldi}
+U. Amaldi,
+\href{https://zenodo.org/records/2078385}{Tipi di potenziali che, divisi per una funzione fissa, si possono far dipendere da due sole variabili},
+\emph{Rend. Circ. Mat. Palermo} \textbf{16} (1902), 1--45,
+\href{https://doi.org/10.1007/BF03012931}{doi:10.1007/BF03012931}.
+
+\bibitem{Collins}
+C. B. Collins,
+\href{https://doi.org/10.1017/S0305004100052798}{Complex potential equations I. A technique for solution},
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{80} (1976), 165--187.
+
+\bibitem{Delens}
+P. Delens,
+\href{https://www.numdam.org/item/JMPA_1935_9_14_1-4_73_0.pdf}{Sur la th\'eorie du potentiel et les congruences isothermes},
+\emph{J. Math. Pures Appl.} (9) \textbf{14} (1935), 73--111.
+
+\bibitem{LC}
+T. Levi-Civita,
+\href{https://www.rcin.org.pl/dlibra/publication/186426/edition/153672}{Tipi di potenziali che si possono far dipendere da due sole coordinate},
+\emph{Mem. Reale Accad. Sci. Torino} (2) \textbf{49} (1899), 105--152.
+
+\bibitem{MM}
+R. Magnanini and M. Marini,
+\emph{The Matzoh ball soup problem. A complete characterization},
+\href{https://arxiv.org/abs/1505.02638}{arXiv:1505.02638} (2015).
+
+\bibitem{Riemann}
+B. Riemann,
+\href{https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Paris/}{Commentatio mathematica, qua respondere tentatur quaestioni ab Academia Parisiensi propositae} (1861),
+in \emph{Gesammelte mathematische Werke}, second ed., H. Weber (ed.),
+Teubner, Leipzig, 1892, 391--404.
+
+\bibitem{Weber}
+H. Weber, Anmerkungen, in B. Riemann,
+\href{https://archive.org/details/gesammeltemathem00riemuoft}{\emph{Gesammelte mathematische Werke}}, second ed., Teubner, Leipzig, 1892, especially 423.
+
+\bibitem{Zaremba}
+S. Zaremba,
+\href{https://patrimoine.sorbonne-universite.fr/medias/76/d1/42/79/76d14279-982d-478b-8fa1-acbde6eb2974/files/TH_000358_001_pdf.pdf}{\emph{Sur un probl\`eme concernant l'\'etat calorifique d'un corps solide homog\`ene ind\'efini}},
+doctoral thesis, Facult\'e des sciences de Paris, no.~669, 1889.
+
+\bibitem{Zhdanov}
+R. Z. Zhdanov,
+\href{https://www.atlantis-press.com/article/980.pdf}{On integration of the nonlinear d'Alembert-eikonal system and conditional symmetry of nonlinear wave equations},
+\emph{J. Nonlinear Math. Phys.} \textbf{4} (1997), 49--61.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "title": "Isothermal curve systems for the three-dimensional heat equation: Riemann's 1861 Paris prize problem",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-28",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "description": "Addressing all four parts of Question 9 of Forgotten Open Questions I (Bernhard Riemann's 1861 Paris Academy prize problem on persistent isothermal curve systems of the three-dimensional heat equation, together with Zaremba 1889 and Weber 1892), we give a unified resolution of the interior ball problem. For Question 9.4, we classify explicitly all real homogeneous degree-6 polynomials v(x,y,z) with rank(grad v, grad Delta v, grad Delta^2 v) <= 2 everywhere into six normal-form families, together with a two-measurement uniqueness dichotomy over a prescribed quartic, formally verified in unmodified stock Lean 4.33.1 (10 modules, standard axioms only, replayed via leanchecker --fresh Referee). For Question 9.2 (m = 2), we resolve both connected-arc and full-fibre conventions via the intrinsic four-regime partition by sgn(det W_sym), establishing the global six-family rank-one classification on a ball (Plane, Sphere, Circular Cylinder 2a, the nonseparable Circular Cylinder 2b, and translation families T3 and T4), definite complex-potential models and the R_op = 0 versus six-dimensional dichotomy, a zero-quadrature finite-chain local parametrization tree exhausting all local germs on a dense open set, a sharp cyclic witness bound 2 <= d <= 6, the nine-family global quadratic classification (including family S), and explicit separation of m_loc = 1 from m_glob = 2. For Question 9.3, we establish the five-class partition of real rank-2 Helmholtz eigenfunction triples with distinct eigenvalues on a ball (m <= 3 for nonconstant modes), rational Frobenius jet closures for m = 2, finite line constructions and constant-l families for m = 3, and verified witnesses across all five classes. For Question 9.1, we construct the global real-analytic label surface M_H = B/H and its planar embedding criterion, classify generic ranks M_gen in {1,2,3,4} including the weighted-cone counterexample correcting Zaremba's m = 3 list and the global affine theorem for M_gen = 4, construct an exact Hilbert-space coisometry parametrization of V(q), exhibit two global-only obstructions, and establish fixed-system spanning criteria on P(TM_q).",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "heat equation",
+      "isothermal curve systems",
+      "Riemann 1861 memoir",
+      "Zaremba problem",
+      "Helmholtz eigenfunction triples",
+      "homogeneous sextics",
+      "complex potentials",
+      "Frobenius jet closure",
+      "Lean 4 formalization"
+    ],
+    "language": "eng",
+    "version": "1.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/riemann-1861-isothermal-heat-curves/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Archived snapshot of release v1.0.0 from https://github.com/AlexxRussell/riemann-1861-isothermal-heat-curves. Dual license: CC-BY-4.0 for the manuscript and figures; MIT for the Lean 4 formalization and Python verification scripts."
+  }
+}
