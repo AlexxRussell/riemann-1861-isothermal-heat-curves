@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Isothermal heat curves and Riemann's 1861 questions"
+  description: >-
+    Formalization of the principal results addressing all four parts of Question 9
+    from Forgotten open questions II (originating in Riemann's 1861 Paris heat
+    memoir): the exact six-family classification of real homogeneous sextics and
+    the quartic fibre interpolation dichotomy (9.4), the Hilbert-space Gram row
+    criterion, the rank-four extremal heat flow and the weighted-cone spanning
+    classification and counterexamples to Zaremba's alternatives (9.1), local
+    versus global fibre-rank separation and the covering-space global obstruction
+    (9.2), and the intrinsic five-class and Killing-symmetry classification of
+    distinct-eigenvalue Helmholtz triples (9.3).
+  authors: ["Alexander J. D. Russell"]
+  responsible_maintainers: ["Alexander J. D. Russell"]
+  license: MIT
+
+classification:
+  arxiv: [math.AP, math.DG, math.AG]
+  msc2020: [35K05, 35J05, 53A05, 53A07, 14P05]
+
+sources:
+  - title: "Isothermal Heat Curves and Riemann's 1861 Questions"
+    authors: ["Alexander J. D. Russell"]
+    id: "https://doi.org/10.5281/zenodo.25781750"
+    location: "Version 2.0.0, Theorems 1.1 to 1.5 and Sections 2 to 7"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Version 2.0.0 revises Theorem 1.4 and Section 6 with the exact first-jet
+      spanning criterion on the weighted harmonic cone, the four-mode analytic
+      witness on every upper half-space ball, and the exact spanning locus s != 0
+      of the Gaussian pulse.
+  - title: "Commentatio mathematica, qua respondere tentatur quaestioni ab Illma Academia Parisiensi propositae"
+    authors: ["Bernhard Riemann"]
+    id: "https://doi.org/10.1017/CBO9781139568050.023"
+    location: "1861, Gesammelte mathematische Werke, XXII"
+    type: paper
+    relationship: background
+    note: "Historical origin of isothermal curve families under the Euclidean heat equation."
+  - title: "Forgotten open questions II"
+    id: "https://github.com/KokunoYumeto/forgotten-open-questions/blob/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/volume2/forgotten_open_questions_II.pdf"
+    contributors:
+      - name: "Floris Alderliefste"
+        role: "coordinator"
+    location: "Question 9, parts 9.1 to 9.4, pages 18 to 20"
+    type: other
+    relationship: background
+    note: "Modern formulation of the four open questions on isothermal heat curves in R3."
+
+related_formalizations:
+  - id: "https://github.com/AlexxRussell/riemann-1861-isothermal-heat-curves/tree/v1.0.0"
+    relationship: builds-on
+    note: >-
+      The earlier Lean 4.33.1 release (Zenodo 10.5281/zenodo.25711838) established
+      the sextic six-family classification, quartic dichotomy and Gram row test.
+      This 2,761-file Lean 4.37.1 development expands the library to cover heat-flow
+      geometry, weighted-cone dynamics, local/global rank separation, global
+      obstructions and the Helmholtz triple classification.
+
+status:
+  scope: >-
+    The ten verified target theorems in Challenge.lean and Solution.lean cover all
+    four parts of Question 9 directly over Mathlib without custom inductive types
+    in the challenge statements. The supporting library in Heat, Flows and Referee
+    contains 2,759 additional module-mode Lean 4.37.1 files with further structural
+    theorems on moving charts, parabolic foliations, Fourier-Bessel series and
+    finite jet determination.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: RiemannHeat.sextics
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.quartic
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.rows
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.weighted_classification
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.weighted_cone
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.weighted_gaussian
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.rank_four_extremal
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.separation_local_global
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.global_obstruction
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: RiemannHeat.helmholtz_classification
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3-Astra", "Anthropic Claude Opus", "Google Gemini"]
+      tool_setup: "Proof search, structural exploration, algebraic checks, Lean 4.37.1 module-mode formalization and verification."
+  notes: >-
+    Alexander J. D. Russell directed the project and takes full responsibility for
+    the statements, proofs and verification. Automated reasoning tools assisted
+    with proof search, drafting and Lean formalization. All ten target theorems
+    are checked independently by Lean 4.37.1, Comparator and con-ron against the
+    Mathlib-only Challenge module.
+
+fidelity:
+  divergences: >-
+    The ten Challenge statements formulate all derivatives, heat equations,
+    real-analyticity, affine fibre ranks and Killing fields directly over Mathlib
+    without exposing internal proof structures. For Question 9.3, the intrinsic
+    generic rank r is characterized uniquely via open-dense evaluation of the
+    elementary arcRank of active pairs, and the Killing-symmetry equivalence is
+    proved for both nonzero and everywhere-nonvanishing motions. All 2,759
+    supporting proof modules remain reachable from Solution.lean through Referee.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Automated mathematical checks, independent full fresh-replay verification in
+    stock Lean 4.37.1, Comparator signature matching and con-ron kernel export
+    checking. No independent human peer review or priority claim is made.
+
+alignment:
+  namespace: RiemannHeat
+  statements:
+    - source: "Question 9.4, Theorem 1.1 (six-family sextic classification)"
+      lean: RiemannHeat.sextics
+      module: Solution
+      status: proved
+      note: "Exact iff classification of homogeneous sextics with everywhere dependent iterated-Laplacian gradients up to orthogonal coordinates and scaling."
+    - source: "Question 9.4, Theorem 1.2 (quartic interpolation dichotomy)"
+      lean: RiemannHeat.quartic
+      module: Solution
+      status: proved
+      note: "Exact dichotomy between the two degenerate quartic classes and unique determination from two scalar readings at one point."
+    - source: "Question 9.1, Theorem 1.3 (Hilbert-space Gram row criterion)"
+      lean: RiemannHeat.rows
+      module: Solution
+      status: proved
+      note: "Exact quadratic-form Gram inequality iff existence of a bounded-norm realizing vector."
+    - source: "Question 9.1, Theorem 1.4 and Section 6 (weighted-cone jet classification)"
+      lean: RiemannHeat.weighted_classification
+      module: Solution
+      status: proved
+      note: "Exact characterization of spanning arc-basic heat flows on upper half-space balls via 1D heat profiles whose first spatial jet spans R2."
+    - source: "Question 9.1, Theorem 1.4 and Section 6 (four-mode analytic witness)"
+      lean: RiemannHeat.weighted_cone
+      module: Solution
+      status: proved
+      note: "Everywhere-spanning four-mode analytic heat flow on every upper half-space ball with arc and global rank 3, ruling out both Zaremba alternatives."
+    - source: "Question 9.1, Theorem 1.4 and Section 6 (Gaussian spanning locus)"
+      lean: RiemannHeat.weighted_gaussian
+      module: Solution
+      status: proved
+      note: "Exact spanning domain s(x) != 0 on y > 0 and explicit counterexample ball of radius 1/2 about (0, 1, 0)."
+    - source: "Question 9.1, Section 4 (extremal rank-4 heat flow)"
+      lean: RiemannHeat.rank_four_extremal
+      module: Solution
+      status: proved
+      note: "Explicit spanning heat flow attaining maximum arc and global Gram affine rank 4 everywhere on any nonempty open set."
+    - source: "Question 9.2, Section 5 (local versus global rank separation)"
+      lean: RiemannHeat.separation_local_global
+      module: Solution
+      status: proved
+      note: "Explicit ball where connected fibre arcs have rank 1 everywhere while complete fibres jump to rank 2 at the origin."
+    - source: "Question 9.2, Section 5 (global fibre obstruction)"
+      lean: RiemannHeat.global_obstruction
+      module: Solution
+      status: proved
+      note: "Real-analytic covering-space pair of arc rank 2 supporting a spanning arc-basic heat flow while forcing all fibre-basic classical flows to be affine and non-spanning."
+    - source: "Question 9.3, Theorem 1.5 and Section 7 (Helmholtz triple classification)"
+      lean: RiemannHeat.helmholtz_classification
+      module: Solution
+      status: proved
+      note: "Analyticity, regular-arc continuation, unique intrinsic open-dense rank r <= 3 (for varying triples), five-class partition and exact Killing-symmetry iff r = 1."

@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RiemannHeat.sextics",
+    "RiemannHeat.quartic",
+    "RiemannHeat.rows",
+    "RiemannHeat.weighted_classification",
+    "RiemannHeat.weighted_cone",
+    "RiemannHeat.weighted_gaussian",
+    "RiemannHeat.rank_four_extremal",
+    "RiemannHeat.separation_local_global",
+    "RiemannHeat.global_obstruction",
+    "RiemannHeat.helmholtz_classification"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
