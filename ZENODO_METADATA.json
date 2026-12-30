@@ -38,6 +38,8 @@
         "scheme": "doi"
       }
     ],
-    "notes": "Version 2.0.0 revised manuscript and supplement from https://github.com/AlexxRussell/riemann-1861-isothermal-heat-curves (accompanying the 2,759-file stock Lean 4.37.1 formalization). Dual license: CC-BY-4.0 for the manuscript and figures; MIT for the Lean 4 formalization and Python verification scripts."
+    "notes": "Version 2.0.0 revised manuscript and supplement from https://github.com/AlexxRussell/riemann-1861-isothermal-heat-curves (accompanying the 2,759-file stock Lean 4.37.1 formalization). Dual license: CC-BY-4.0 for the manuscript and figures; MIT for the Lean 4 formalization and Python verification scripts.",
+    "doi": "10.5281/zenodo.25781750",
+    "conceptdoi": "10.5281/zenodo.25781749"
   }
 }

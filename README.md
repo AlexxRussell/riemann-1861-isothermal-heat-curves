@@ -63,3 +63,5 @@ Automated reasoning tools and large language models were used to assist with pro
 ## License
 
 Dual license: CC-BY-4.0 for the manuscript, figures, and explanatory prose; MIT for the Lean 4 formalization, Python verification scripts, and figure generator (see [LICENSE](LICENSE)).
+
+**Zenodo DOI:** [`10.5281/zenodo.25781750`](https://doi.org/10.5281/zenodo.25781750)

@@ -10,7 +10,7 @@ version: "2.0.0"
 date-released: "2026-12-30"
 repository-code: "https://github.com/AlexxRussell/riemann-1861-isothermal-heat-curves"
 url: "https://github.com/AlexxRussell/riemann-1861-isothermal-heat-curves"
-doi: "10.5281/zenodo.25711838"
+doi: "10.5281/zenodo.25781750"
 license: CC-BY-4.0
 keywords:
   - heat equation
