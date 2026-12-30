@@ -15,6 +15,7 @@ public import Mathlib.LinearAlgebra.CrossProduct
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.LinearAlgebra.Matrix.DotProduct
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.Connected.Basic
 
 @[expose] public section
