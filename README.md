@@ -1,6 +1,6 @@
 # Isothermal Curve Systems for the Three-Dimensional Heat Equation: Riemann's 1861 Paris Prize Problem
 
-**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 2.0.0 · 30 December 2026 · Zenodo DOI (v1.0.0): [10.5281/zenodo.25711838](https://doi.org/10.5281/zenodo.25711838)
+**Alexander J. D. Russell** · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 2.0.0 · 30 December 2026 · Zenodo DOI (v2.0.0): [10.5281/zenodo.25781750](https://doi.org/10.5281/zenodo.25781750) (v1.0.0: [10.5281/zenodo.25711838](https://doi.org/10.5281/zenodo.25711838))
 
 [Read the paper (PDF)](paper/heat1861.pdf) · [LaTeX source](paper/heat1861.tex) · [Symbolic verification scripts](code/) · [Citation metadata](CITATION.cff) · [Zenodo metadata](ZENODO_METADATA.json)
 
@@ -63,5 +63,3 @@ Automated reasoning tools and large language models were used to assist with pro
 ## License
 
 Dual license: CC-BY-4.0 for the manuscript, figures, and explanatory prose; MIT for the Lean 4 formalization, Python verification scripts, and figure generator (see [LICENSE](LICENSE)).
-
-**Zenodo DOI:** [`10.5281/zenodo.25781750`](https://doi.org/10.5281/zenodo.25781750)
